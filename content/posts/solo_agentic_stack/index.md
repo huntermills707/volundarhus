@@ -16,7 +16,7 @@ That matches the broader data. Addy Osmani's read of 2026 is roughly four times 
 
 I don't need more code. I need to avoid two jobs:
 
-- **Message bus.** Copying output between models, re-explaining context, and relaying arguments. I call this being the meat proxy.
+- **Message bus.** Copying output between models, re-explaining context, and relaying arguments. This is often referred as being the meat proxy.
 - **Diff reader.** Reading 1,000 lines to approve a change whose intent was never written down.
 
 My setup has a simple division of labor: I review intent before code exists, machines review code afterward, and tests settle disagreements. Code generation is only one part of that system.
