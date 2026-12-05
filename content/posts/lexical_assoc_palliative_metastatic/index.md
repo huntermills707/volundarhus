@@ -2,6 +2,8 @@
 draft = false
 date = 2025-05-18T12:29:56-08:00
 title = "Lexical associations can characterize clinical documentation trends related to palliative care and metastatic cancer"
+seoTitle = "Palliative Care and Metastatic Cancer Language Trends"
+aliases = ["/posts/lexcial_assoc_palliative_metastatic/"]
 description = "Annual Word2Vec models on 28 million inpatient notes show metastatic cancer and palliative-care language drifting apart from 2013 to 2020."
 abstract = "This post describes a study tracking the semantic relationship between metastatic cancer and palliative-care language across 28 million inpatient notes. Annual Word2Vec models revealed a slow but significant decline in cosine similarity over 2013-2020, suggesting evolving documentation practices. Possible explanations include documentation fatigue, shift toward primary palliative care, and new oncology therapies. The authors argue that embedding-based audits can surface temporal linguistic drift without labeled data, enriching downstream predictive models."
 slug = ""

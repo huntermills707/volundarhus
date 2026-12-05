@@ -2,6 +2,7 @@
 draft = false
 date = 2026-09-01T14:55:51-07:00
 title = "Clinician Self-Referentiality: Factors Associated With Author Pronoun Use in the Notes of Critically Ill Patients"
+seoTitle = "Pronoun Use in ICU Clinician Notes"
 description = "ICU note pronoun use tracks the author's role, training, specialty, and gender, not patient severity. A summary of our CHEST Critical Care paper."
 abstract = "Summary of a CHEST Critical Care paper on personal pronoun use in 842,953 ICU notes from 5,799 patients. Using cluster-robust Poisson regression on NLP-tagged pronouns, we found pronoun frequency tracks author characteristics (role, training level, specialty, gender), not patient demographics or illness severity. Pronouns seem to reflect documentation norms more than clinician agency or patient connection."
 slug = ""

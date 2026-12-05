@@ -62,9 +62,9 @@ Marquez-Grap, G., Leung, A., Orcales, F., Kranyak, A., Johnson, C., Smith, P., �
 
 Marini, S., Alwakeal, A. R., **Mills, H.**, Bernstock, J. D., Mashlah, A., Hassan, M. T., ... & Zafonte, R. (2025). [Traumatic Brain Injury and Risk of Malignant Brain Tumors in Civilian Populations](/posts/tbi_brain_cancer/). JAMA network open, 8(8), e2528850-e2528850.
 
-Yang, H. Y., Raghunathan, K., Widera, E., Pantilat, S. Z., Brender, T., Heintz, T. A., …, **Mills, H.** ... & Cobert, J. (2025). [Lexical associations can characterize clinical documentation trends related to palliative care and metastatic cancer](/posts/lexcial_assoc_palliative_metastatic/). Scientific Reports, 15(1), 17245.
+Yang, H. Y., Raghunathan, K., Widera, E., Pantilat, S. Z., Brender, T., Heintz, T. A., …, **Mills, H.** ... & Cobert, J. (2025). [Lexical associations can characterize clinical documentation trends related to palliative care and metastatic cancer](/posts/lexical_assoc_palliative_metastatic/). Scientific Reports, 15(1), 17245.
 
-McGowan, S. K., Corrales-Martinez, M. J., Brender, T., Smith, A. K., Kim, S., Harrison, K. L., **Mills, H.**, ... & Cobert, J. (2025). [Unclear Trajectory and Uncertain Benefit: Creating a Lexicon for Clinical Uncertainty in Patients with Critical or Advanced Illness Using a Delphi Consensus Process](/posts/clinical_untertainy/). Medical Decision Making, 45(1), 34-44.
+McGowan, S. K., Corrales-Martinez, M. J., Brender, T., Smith, A. K., Kim, S., Harrison, K. L., **Mills, H.**, ... & Cobert, J. (2025). [Unclear Trajectory and Uncertain Benefit: Creating a Lexicon for Clinical Uncertainty in Patients with Critical or Advanced Illness Using a Delphi Consensus Process](/posts/clinical_uncertainty/). Medical Decision Making, 45(1), 34-44.
 
 Halabi, C., Izzy, S., DiGiorgio A. M., **Mills, H.**, Radmanesh, F., Yue, J. K., … Zafonte, R., & Manley, G. T. (2024).  [Traumatic Brain Injury and Risk of Incident Comorbidities](/posts/tbi_long_effects/). JAMA Network Open, 7(12), e2450499-e2450499.
 

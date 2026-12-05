@@ -19,7 +19,8 @@ style = "nord"
   author = "Hunter Mills"
   info = "Data Scientist | ML Engineer | Mentor | Tinkerer"
   description = "Hunter Mills: machine learning engineer and data scientist writing about clinical NLP, MLOps, statistics in Python, homelab projects, and TTRPG math."
-  keywords = "blog,developer,personal"
+  keywords = "Hunter Mills, machine learning, data science, clinical NLP, MLOps, Python, statistics"
+  headTitle = "Hunter Mills – Data Scientist & ML Engineer | Volundarhus"
   avatarurl = "images/Hunter_Mills.png"
   # Default social-preview image (cropped from the site's attractor background).
   # Pages override with their own `images` front matter.

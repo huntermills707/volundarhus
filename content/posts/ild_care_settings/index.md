@@ -2,6 +2,7 @@
 draft = false
 date = 2026-05-15T09:00:00-07:00
 title = "Real-World Differences in ILD Diagnosis, Management, and Outcomes Across Subspecialty and Non-Specialty Care Settings: Clinical and Health System Implications"
+seoTitle = "ILD Care Across Subspecialty and Non-Specialty Settings"
 description = "In 6,637 adults with interstitial lung disease, subspecialty ILD clinic care was linked to more guideline-concordant care and lower mortality."
 abstract = "A summary of a retrospective cohort study of 6,637 adults with interstitial lung disease at a single academic health system. Patients seen in an ILD subspecialty clinic had more CT imaging and antifibrotic use, less lung biopsy and chronic prednisone use, delayed acute-care utilization, and lower mortality than patients in other ambulatory settings. Non-specialty pathways disproportionately served younger, racially and ethnically minoritized, and socioeconomically disadvantaged patients."
 slug = ""

@@ -2,16 +2,18 @@
 draft = false
 date = 2024-11-19T12:16:57-08:00
 title = "Unclear Trajectory and Uncertain Benefit: Creating a Lexicon for Clinical Uncertainty in Patients with Critical or Advanced Illness Using a Delphi Consensus Process"
-description = "A Delphi consensus produced a lexicon of 44 clinical uncertainty expressions for NLP on clinical notes. A summary of our JAMA Network Open paper."
-abstract = "Summary of a JAMA Network Open paper: a five-round Delphi consensus process produced a standardized lexicon of 44 clinical uncertainty expressions. Clinicians use this language to communicate with families and colleagues and to track their own reasoning; the lexicon lets NLP pipelines detect uncertainty in clinical notes."
+seoTitle = "A Delphi Lexicon for Clinical Uncertainty"
+aliases = ["/posts/clinical_untertainy/"]
+description = "A Delphi consensus produced a lexicon of 44 clinical uncertainty expressions for NLP on clinical notes. A summary of our Medical Decision Making paper."
+abstract = "Summary of a Medical Decision Making paper: a five-round Delphi consensus process produced a standardized lexicon of 44 clinical uncertainty expressions. Clinicians use this language to communicate with families and colleagues and to track their own reasoning; the lexicon lets NLP pipelines detect uncertainty in clinical notes."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["icu", "palliative-care", "clinical-notes", "nlp"]
 categories = ["Publications"]
 externalLink = ""
-paper = "https://pubmed.ncbi.nlm.nih.gov/39559986/"
+paper = "https://doi.org/10.1177/0272989X241293446"
 +++
-{{< app_demo site="paper" url="https://pubmed.ncbi.nlm.nih.gov/39559986/" description="Published in JAMA Network Open" >}}
+{{< app_demo site="paper" url="https://doi.org/10.1177/0272989X241293446" description="Published in Medical Decision Making" >}}
 
 ## Why Uncertainty Matters
 

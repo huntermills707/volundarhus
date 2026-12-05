@@ -2,6 +2,7 @@
 draft = false
 date = 2026-11-01T09:00:00-07:00
 title = "Diagnostic Reversion in Dementia Care: A Real-World Analysis of Mild Cognitive Impairment Diagnoses After Dementia in a Large Electronic Medical Record System"
+seoTitle = "Diagnostic Reversion from Dementia to MCI in the EHR"
 description = "Nearly 1 in 7 UCSF patients with dementia later got an MCI diagnosis. What predicts diagnostic reversion, from our Alzheimer's & Dementia study."
 abstract = "A full summary of our Alzheimer's & Dementia study of diagnostic reversion among 5,965 UCSF patients. Nearly one in seven patients received an MCI diagnosis after dementia, and 73.4% of those reverters later returned to dementia. Group LASSO logistic regression and random forests identified age, preferred language, care setting, cardiovascular risk, and comorbidity burden as predictors, revealing diagnostic instability shaped by clinical and social factors."
 slug = ""
