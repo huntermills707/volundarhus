@@ -2,12 +2,15 @@
 draft = false
 date = 2024-02-21T12:55:23-08:00
 title = "Leveraging electronic health records and knowledge networks for Alzheimer's disease prediction and sex-specific biological insights"
-description = "This post summarizes a Nature Aging study predicting Alzheimer's disease up to seven years before diagnosis using routine EHR data and a biomedical knowledge graph. Random forest models achieved AUROC 0.90 near diagnosis and 0.72 at seven years. Sex-stratified analyses revealed divergent risk profiles, with osteoporosis and major depression female-specific, and chest pain male-specific. Integrating the SPOKE knowledge graph linked predictors to genes like APOE and IL6, translating statistics into biologically plausible hypotheses."
+description = "EHR data and the SPOKE knowledge graph predict Alzheimer's up to seven years before diagnosis, with sex-specific risk factors. A Nature Aging summary."
+abstract = "This post summarizes a Nature Aging study predicting Alzheimer's disease up to seven years before diagnosis using routine EHR data and a biomedical knowledge graph. Random forest models achieved AUROC 0.90 near diagnosis and 0.72 at seven years. Sex-stratified analyses revealed divergent risk profiles, with osteoporosis and major depression female-specific, and chest pain male-specific. Integrating the SPOKE knowledge graph linked predictors to genes like APOE and IL6, translating statistics into biologically plausible hypotheses."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["dementia", "ehr", "machine-learning", "knowledge-graphs"]
 categories = ["Publications"]
 externalLink = ""
+images = ["Fig1_HTML.webp"]
+paper = "https://www.nature.com/articles/s43587-024-00573-8"
 +++
 {{< app_demo site="paper" url="https://www.nature.com/articles/s43587-024-00573-8" description="Published in Nature Aging" >}}
 

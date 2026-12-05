@@ -2,12 +2,15 @@
 draft = false
 date = 2026-11-01T09:00:00-07:00
 title = "Diagnostic Reversion in Dementia Care: A Real-World Analysis of Mild Cognitive Impairment Diagnoses After Dementia in a Large Electronic Medical Record System"
-description = "A full summary of our Alzheimer's & Dementia study of diagnostic reversion among 5,965 UCSF patients. Nearly one in seven patients received an MCI diagnosis after dementia, and 73.4% of those reverters later returned to dementia. Group LASSO logistic regression and random forests identified age, preferred language, care setting, cardiovascular risk, and comorbidity burden as predictors, revealing diagnostic instability shaped by clinical and social factors."
+description = "Nearly 1 in 7 UCSF patients with dementia later got an MCI diagnosis. What predicts diagnostic reversion, from our Alzheimer's & Dementia study."
+abstract = "A full summary of our Alzheimer's & Dementia study of diagnostic reversion among 5,965 UCSF patients. Nearly one in seven patients received an MCI diagnosis after dementia, and 73.4% of those reverters later returned to dementia. Group LASSO logistic regression and random forests identified age, preferred language, care setting, cardiovascular risk, and comorbidity burden as predictors, revealing diagnostic instability shaped by clinical and social factors."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["dementia", "ehr", "statistics"]
 categories = ["Publications"]
 externalLink = ""
+images = ["fig1.jpg"]
+paper = "https://doi.org/10.1002/dad2.70523"
 +++
 {{< app_demo site="paper" url="https://doi.org/10.1002/dad2.70523" description="Published in Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring" >}}
 

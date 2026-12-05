@@ -7,6 +7,7 @@ draft = false
 series = ['Backyard Weather Station']
 tags = ['weather-station', 'raspberry-pi', 'embedded', 'air-quality']
 title = 'Weather Station Update: Open-Air Sensors and Low-Battery Sleep'
+images = ["station.jpg"]
 +++
 
 In [the original weather-station post]({{< relref "diy_weather_station" >}}), the next steps were a separate environmental sensor, air-quality monitoring, and lower power consumption. In [the last update]({{< relref "weather_station_update" >}}), the station got battery telemetry and a fence mount, but the thermometer was still sitting beside a warm charger.

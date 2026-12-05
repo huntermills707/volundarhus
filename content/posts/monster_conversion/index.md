@@ -2,7 +2,8 @@
 draft = false
 date = 2026-11-20T22:25:18-08:00
 title = "Converting D&D Monsters with Formulas a GM Can Actually Use"
-description = "The second post in a series on D&D monster modeling tools. Using 154 matched cross-edition monster pairs, I fit short, explainable conversion rules for HP, AC, attacks, damage, abilities, defenses, and saving throws. A worked example shows how target level or CR, monster roles, and 80% prediction ranges turn the models into practical GM tools rather than black-box stat generators."
+description = "Explainable rules for converting D&D monsters between 4e and 5e, fit on 154 matched pairs, with prediction ranges a GM can use at the table."
+abstract = "The second post in a series on D&D monster modeling tools. Using 154 matched cross-edition monster pairs, I fit short, explainable conversion rules for HP, AC, attacks, damage, abilities, defenses, and saving throws. A worked example shows how target level or CR, monster roles, and 80% prediction ranges turn the models into practical GM tools rather than black-box stat generators."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["dnd", "statistics", "python"]

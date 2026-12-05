@@ -1,7 +1,8 @@
 +++
 categories = ['Data Science']
 date = '2026-04-22'
-description = 'A Python module that brings Stata-style marginal effects to StatsModels: a unified delta-method framework with numerical Jacobians for adjusted predictions, marginal effects, and discrete contrasts on any GLM-family model, with patsy handling polynomials, interactions, and splines correctly. Includes a difference-in-differences helper for nonlinear models. Roughly 500 lines.'
+description = "A Python module bringing Stata-style margins to StatsModels: delta-method adjusted predictions, marginal effects, and contrasts for GLMs. Archived."
+abstract = 'A Python module that brings Stata-style marginal effects to StatsModels: a unified delta-method framework with numerical Jacobians for adjusted predictions, marginal effects, and discrete contrasts on any GLM-family model, with patsy handling polynomials, interactions, and splines correctly. Includes a difference-in-differences helper for nonlinear models. Roughly 500 lines.'
 draft = false
 math = true
 series = ['Marginal Effects in Python']

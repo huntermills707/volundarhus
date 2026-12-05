@@ -2,12 +2,15 @@
 draft = false
 date = 2026-03-17T17:33:25-07:00
 title = "Time and Motion Analysis of Controlled Substance Disposals: A Study of Workflows at a Single Center using Automated Dispensing Cabinets"
-description = "A time-and-motion study of 55 controlled substance disposals at a VA medical center revealed that the honor-system workflow is broken: 80% of disposals lacked independent verification, 38% did not show the syringe or volume to the witness, and wait times for witnesses ranged up to nine minutes. Despite this, 71% of clinicians believed diversion remained possible. The post argues for computer-vision-based automated verification and real-time anomaly detection to replace manual witnessing with intelligent accountability."
+description = "Watching 55 controlled-substance disposals at a VA hospital: 80% lacked independent verification. The case for automated witnessing."
+abstract = "A time-and-motion study of 55 controlled substance disposals at a VA medical center revealed that the honor-system workflow is broken: 80% of disposals lacked independent verification, 38% did not show the syringe or volume to the witness, and wait times for witnesses ranged up to nine minutes. Despite this, 71% of clinicians believed diversion remained possible. The post argues for computer-vision-based automated verification and real-time anomaly detection to replace manual witnessing with intelligent accountability."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["patient-safety", "workflow"]
 categories = ["Publications"]
 externalLink = ""
+images = ["fig.jpeg"]
+paper = "https://journals.lww.com/anesthesiologyopen/fulltext/2026/01000/time_and_motion_analysis_of_controlled_substance.8.aspx"
 +++
 
 {{< app_demo site="paper" url="https://journals.lww.com/anesthesiologyopen/fulltext/2026/01000/time_and_motion_analysis_of_controlled_substance.8.aspx" description="Published in Anesthesiology Open" >}}

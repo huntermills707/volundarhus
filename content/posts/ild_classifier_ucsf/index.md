@@ -2,12 +2,14 @@
 draft = false
 date = 2023-05-15T07:44:15-08:00
 title = "Machine-Learning Algorithm to Improve Cohort Identification in Interstitial Lung Disease"
-description = "A publication summary describing a gradient-boosted classifier that identifies interstitial lung disease from EHR data with AUC 0.929. By combining structured codes, pulmonary function tests, and NLP-extracted concepts, the model outperformed code-only approaches. NLP features comprised only 15% of variables but 40% of top predictors. The post offers a blueprint for rare-disease cohort identification: combine structured and unstructured data, use gradient-boosted trees, and prioritize interpretability via ANOVA screening and feature importance."
+description = "A gradient-boosted model combining EHR codes, PFTs, and NLP features identifies interstitial lung disease cohorts with AUC 0.929."
+abstract = "A publication summary describing a gradient-boosted classifier that identifies interstitial lung disease from EHR data with AUC 0.929. By combining structured codes, pulmonary function tests, and NLP-extracted concepts, the model outperformed code-only approaches. NLP features comprised only 15% of variables but 40% of top predictors. The post offers a blueprint for rare-disease cohort identification: combine structured and unstructured data, use gradient-boosted trees, and prioritize interpretability via ANOVA screening and feature importance."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["ild", "machine-learning", "ehr", "nlp"]
 categories = ["Publications"]
 externalLink = ""
+paper = "https://academic.oup.com/ajrccm/article/207/10/1398/8428048"
 +++
 {{< app_demo site="paper" url="https://academic.oup.com/ajrccm/article/207/10/1398/8428048" description="Published in the American Journal of Respiratory and Critical Care Medicine" >}}
 

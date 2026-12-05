@@ -2,7 +2,8 @@
 draft = false
 date = '2026-11-29'
 title = 'Small-Data MLOps: Fresh, Warm, and Greedy Hyperparameter Optimization'
-description = 'A small-data MLOps template built with Ray Tune, Optuna, MLflow, and LightGBM. It supports fresh searches, warm searches seeded with previous configurations, and greedy retraining, with fresh model weights and champion-challenger promotion on every data refresh.'
+description = "A small-data MLOps template with Ray Tune, Optuna, MLflow, and LightGBM: fresh, warm-started, and greedy HPO with champion-challenger promotion."
+abstract = 'A small-data MLOps template built with Ray Tune, Optuna, MLflow, and LightGBM. It supports fresh searches, warm searches seeded with previous configurations, and greedy retraining, with fresh model weights and champion-challenger promotion on every data refresh.'
 slug = ''
 authors = ['Hunter Mills']
 tags = ['mlops', 'hyperparameter-optimization', 'machine-learning', 'python', 'mlflow', 'optuna', 'ray']

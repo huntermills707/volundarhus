@@ -3,6 +3,7 @@ title = "Volundarhus"
 theme = "hugo-coder"
 locale = "en-US"
 defaultContentLanguage = "en"
+enableRobotsTXT = true
 
 [caches]
   [caches.images]
@@ -17,9 +18,12 @@ style = "nord"
 [params]
   author = "Hunter Mills"
   info = "Data Scientist | ML Engineer | Mentor | Tinkerer"
-  description = "Hunter Mills' personal website"
+  description = "Hunter Mills: machine learning engineer and data scientist writing about clinical NLP, MLOps, statistics in Python, homelab projects, and TTRPG math."
   keywords = "blog,developer,personal"
   avatarurl = "images/Hunter_Mills.png"
+  # Default social-preview image (cropped from the site's attractor background).
+  # Pages override with their own `images` front matter.
+  images = ["images/og-default.jpg"]
   #gravatar = "john.doe@example.com"
 
   faviconSVG = "images/favicon.svg"

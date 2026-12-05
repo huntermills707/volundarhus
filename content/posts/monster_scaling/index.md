@@ -2,7 +2,8 @@
 draft = false
 date = 2026-11-21T22:26:18-08:00
 title = "Scaling D&D Monsters Without Making Them Generic"
-description = "The third post in a series on D&D monster modeling tools. A Plotly Dash difficulty scaler moves monsters to a new level or CR within their own edition. Additive curves handle AC, attacks, abilities, and defenses; multiplicative curves handle HP and damage. By shifting each original stat rather than replacing it with an average, the scaler preserves what makes a monster unusually tough, accurate, strong, or dexterous."
+description = "Scaling D&D monsters to a new level or CR within their edition while preserving what makes each one unusually tough, accurate, or strong."
+abstract = "The third post in a series on D&D monster modeling tools. A Plotly Dash difficulty scaler moves monsters to a new level or CR within their own edition. Additive curves handle AC, attacks, abilities, and defenses; multiplicative curves handle HP and damage. By shifting each original stat rather than replacing it with an average, the scaler preserves what makes a monster unusually tough, accurate, strong, or dexterous."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["dnd", "plotly-dash", "python"]

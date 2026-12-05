@@ -6,6 +6,7 @@ description = "The ad networks knew something I never told them. Cremation ads, 
 draft = false
 tags = ['privacy', 'self-hosting']
 title = 'The Cremation Ad: Privacy, Power, and Taking Back a Little Control'
+images = ["privacypack.png"]
 +++
 
 This one is a departure from the usual regression models and homelab write-ups. It's more personal, and it's been sitting in my drafts for a while.

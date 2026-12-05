@@ -6,6 +6,7 @@ tags = ["python", "statistics", "marginal-effects", "statsmodels"]
 categories = ["Data Science"]
 series = ["Marginal Effects in Python"]
 summary = "A new Python package bringing Stata's margins command to the StatsModels ecosystem."
+description = "smmargins brings Stata's margins command to Python StatsModels. Archived and superseded by pymargins."
 +++
 
 > **Archived.** smmargins has been superseded by **pymargins**, a

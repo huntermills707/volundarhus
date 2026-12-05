@@ -1,0 +1,61 @@
+{{/*
+  Structured data (JSON-LD) for search engines.
+  - Home:   WebSite + Person
+  - About:  ProfilePage about the Person
+  - Posts:  BlogPosting; publication summaries link the paper via isBasedOn.
+*/}}
+{{- $sameAs := slice -}}
+{{- range site.Params.social -}}
+  {{- if not (hasPrefix .url "mailto:") -}}{{- $sameAs = $sameAs | append .url -}}{{- end -}}
+{{- end -}}
+{{- $person := dict
+  "@type" "Person"
+  "name" site.Params.author
+  "url" ("about/" | absURL)
+  "image" (site.Params.avatarurl | absURL)
+  "jobTitle" "Senior Machine Learning Engineer"
+  "sameAs" $sameAs
+-}}
+
+{{- $data := dict -}}
+{{- if .IsHome -}}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@graph" (slice
+      (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "description" site.Params.description "author" $person)
+      $person
+    )
+  -}}
+{{- else if eq .Path "/about" -}}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "ProfilePage"
+    "url" .Permalink
+    "mainEntity" $person
+  -}}
+{{- else if and .IsPage (eq .Section "posts") -}}
+  {{- $images := slice -}}
+  {{- range partial "_funcs/get-page-images" . -}}{{- $images = $images | append .Permalink -}}{{- end -}}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" (.Description | default .Summary | plainify)
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" $person
+    "publisher" $person
+    "image" $images
+    "keywords" (delimit (.Params.tags | default slice) ", ")
+  -}}
+  {{- with .Params.abstract -}}{{- $data = merge $data (dict "abstract" .) -}}{{- end -}}
+  {{- with .Params.paper -}}
+    {{- $data = merge $data (dict "isBasedOn" (dict "@type" "ScholarlyArticle" "url" .)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $data }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}

@@ -2,12 +2,14 @@
 draft = false
 date = 2026-10-28T09:00:00-07:00
 title = "Subspecialty ILD Clinic Care is Associated with More Guideline-Concordant Evaluation and Improved Outcomes Compared to Other Ambulatory Settings: A Retrospective Cohort Study"
-description = "A summary of a CHEST retrospective cohort study comparing subspecialty ILD clinic care with other ambulatory settings among 6,637 patients. ILD clinic care was associated with more chest CT imaging and antifibrotic therapy, fewer lung biopsies, and lower hazards of hospitalization, emergency department visits, and death. Patients in non-specialty settings were disproportionately Black or Latinx, lived in more socioeconomically deprived neighborhoods, and more often had unspecified ILD diagnoses."
+description = "ILD subspecialty clinic care was linked to more CT and antifibrotic use and lower hospitalization and death in 6,637 patients. A CHEST paper summary."
+abstract = "A summary of a CHEST retrospective cohort study comparing subspecialty ILD clinic care with other ambulatory settings among 6,637 patients. ILD clinic care was associated with more chest CT imaging and antifibrotic therapy, fewer lung biopsies, and lower hazards of hospitalization, emergency department visits, and death. Patients in non-specialty settings were disproportionately Black or Latinx, lived in more socioeconomically deprived neighborhoods, and more often had unspecified ILD diagnoses."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["ild", "ehr"]
 categories = ["Publications"]
 externalLink = ""
+paper = "https://doi.org/10.1016/j.chest.2026.09.110"
 +++
 
 {{< app_demo site="paper" url="https://doi.org/10.1016/j.chest.2026.09.110" description="Published in CHEST" >}}

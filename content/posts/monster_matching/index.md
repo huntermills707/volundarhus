@@ -2,7 +2,8 @@
 draft = false
 date = 2026-11-19T22:24:18-08:00
 title = "Matching Monsters Across Editions: Building a Dataset from Messy PDFs"
-description = "The first post in a series on D&D monster modeling tools. Before fitting conversion rules, I had to extract stat blocks from two very different Monster Manual PDFs and decide which creatures belonged together. This post covers geometry-aware PDF parsing, OCR repairs, name matching, non-numeric metadata, and the evaluation checks that keep bad pairs out of the training data."
+description = "Parsing two D&D Monster Manual PDFs, repairing OCR, and matching creatures across 4e and 5e to build a clean dataset for monster conversion."
+abstract = "The first post in a series on D&D monster modeling tools. Before fitting conversion rules, I had to extract stat blocks from two very different Monster Manual PDFs and decide which creatures belonged together. This post covers geometry-aware PDF parsing, OCR repairs, name matching, non-numeric metadata, and the evaluation checks that keep bad pairs out of the training data."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["dnd", "pdf-parsing", "python"]

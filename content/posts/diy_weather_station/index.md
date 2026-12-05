@@ -2,7 +2,8 @@
 author = 'Hunter Mills'
 categories = ['Homelab']
 date = '2026-10-09'
-description = 'Getting back into embedded systems with a SparkFun MicroMod weather kit, a Raspberry Pi, some no-name Amazon parts, and a more agentic workflow with Linear and CodeRabbit.'
+description = "Building a backyard weather station with a SparkFun MicroMod kit and a Raspberry Pi, plus a live dashboard and an agentic dev workflow."
+abstract = 'Getting back into embedded systems with a SparkFun MicroMod weather kit, a Raspberry Pi, some no-name Amazon parts, and a more agentic workflow with Linear and CodeRabbit.'
 draft = false
 series = ['Backyard Weather Station']
 tags = ['weather-station', 'raspberry-pi', 'embedded']

@@ -7,6 +7,7 @@ draft = false
 series = ['Backyard Weather Station']
 tags = ['weather-station', 'raspberry-pi', 'embedded']
 title = 'Weather Station Update: Battery Monitoring and a Fence Mount'
+images = ["far.jpg"]
 +++
 
 In [the last weather-station post]({{< relref "diy_weather_station" >}}), I had a working dashboard and a pile of hardware that still looked like a science fair project. Two things have improved since then: the station can now tell me how its battery is doing, and the whole assembly is mounted on the fence.

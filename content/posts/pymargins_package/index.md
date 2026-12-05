@@ -1,7 +1,8 @@
 +++
 categories = ['Data Science']
 date = '2026-05-31'
-description = 'pymargins is a from-scratch redesign of my earlier smmargins package: marginal effects for Python (adjusted predictions, slopes, contrasts, difference-in-differences) built around a session that pre-commits to its inference posture, with JAX autodiff for exact gradients and Hessians, a curvature diagnostic that flags when the delta method is unsafe, and adapters for statsmodels, linearmodels, lifelines, and scikit-learn.'
+description = "pymargins: marginal effects for Python with JAX autodiff, a delta-method curvature diagnostic, and adapters for statsmodels, lifelines, and scikit-learn."
+abstract = 'pymargins is a from-scratch redesign of my earlier smmargins package: marginal effects for Python (adjusted predictions, slopes, contrasts, difference-in-differences) built around a session that pre-commits to its inference posture, with JAX autodiff for exact gradients and Hessians, a curvature diagnostic that flags when the delta method is unsafe, and adapters for statsmodels, linearmodels, lifelines, and scikit-learn.'
 draft = false
 math = true
 series = ['Marginal Effects in Python']

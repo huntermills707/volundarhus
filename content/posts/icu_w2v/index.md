@@ -2,12 +2,15 @@
 draft = false
 date = 2024-06-01T20:19:22-08:00
 title = "Measuring Implicit Bias in ICU Notes Using Word-Embedding Neural Network Models"
-description = "This study uses Word2Vec embeddings to measure implicit racial bias in nearly 1.3 million ICU notes from UCSF and MIMIC-III. Cosine similarity between race descriptors and stigmatizing themes varied by institution and era: Black descriptors aligned closer to violent language in older Boston data but less so in newer San Francisco records. The authors argue that unsupervised NLP pipelines inherit these biases and call for embedding-based benchmarks to guide debiasing interventions."
+description = "Word2Vec embeddings on 1.3 million ICU notes from UCSF and MIMIC-III measure implicit racial bias in clinical documentation. A CHEST paper summary."
+abstract = "This study uses Word2Vec embeddings to measure implicit racial bias in nearly 1.3 million ICU notes from UCSF and MIMIC-III. Cosine similarity between race descriptors and stigmatizing themes varied by institution and era: Black descriptors aligned closer to violent language in older Boston data but less so in newer San Francisco records. The authors argue that unsupervised NLP pipelines inherit these biases and call for embedding-based benchmarks to guide debiasing interventions."
 slug = ""
 authors = ["Hunter Mills"]
 tags = ["icu", "nlp", "word-embeddings", "clinical-notes", "bias", "health-equity"]
 categories = ["Publications"]
 externalLink = ""
+images = ["fig.png"]
+paper = "https://journal.chestnet.org/article/S0012-3692(24)00007-2/abstract"
 +++
 {{< app_demo site="paper" url="https://journal.chestnet.org/article/S0012-3692(24)00007-2/abstract" description="Published in CHEST" >}}
 

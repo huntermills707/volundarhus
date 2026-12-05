@@ -2,7 +2,9 @@
 date = '2026-02-07T21:40:37-08:00'
 draft = false
 title = 'About'
-description = "Hunter Mills is a Senior Machine Learning Engineer at Keysight Technologies working on finance and supply chain. He has a decade of experience building clinical AI pipelines, edge computer-vision models, and synthetic patient datasets. He holds a master's from Stanford and a double-major in Physics and Mathematics from Sonoma State. Beyond tech, he gardens, plays tabletop RPGs, and crafts generative music."
+description = "Hunter Mills is a senior machine learning engineer at Keysight Technologies with a decade of experience in clinical AI, computer vision, and ML systems."
+abstract = "Hunter Mills is a Senior Machine Learning Engineer at Keysight Technologies working on finance and supply chain. He has a decade of experience building clinical AI pipelines, edge computer-vision models, and synthetic patient datasets. He holds a master's from Stanford and a double-major in Physics and Mathematics from Sonoma State. Beyond tech, he gardens, plays tabletop RPGs, and crafts generative music."
+images = ["hunter-mills.jpg"]
 +++
 
 ![Hunter Mills wearing a knit cap and gray quilted pullover](hunter-mills.jpg)
