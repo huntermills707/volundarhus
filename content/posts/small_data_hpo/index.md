@@ -62,25 +62,7 @@ The same rule applies when the champion wins. **Retaining the champion means ret
 A session starts with a complete data snapshot, not an increment. An optional preprocessing hook runs before a temporal split creates train, validation, and test windows. The template hashes the split contents and split configuration to create a data version, then records that version and the feature schema in MLflow.
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": true,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#8bb8e8",
-    "lineColor": "#8bb8e8",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "linear",
-    "htmlLabels": true,
-    "nodeSpacing": 45,
-    "rankSpacing": 50
-  }
-}}%%
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
     A("Current full data snapshot") --> B("Preprocess, split by time, and hash the data version")
     B --> C{"Session mode"}

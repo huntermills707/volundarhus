@@ -42,26 +42,7 @@ The model names will age; the division of labor is the useful part. I avoid lett
 I touch each change twice: approving the proposal and merging on evidence. Every handoff is a file in the repo.
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": true,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#8bb8e8",
-    "lineColor": "#8bb8e8",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "linear",
-    "htmlLabels": true,
-    "nodeSpacing": 45,
-    "rankSpacing": 50,
-    "wrappingWidth": 340
-  }
-}}%%
+%%{init: {"flowchart": {"curve": "linear", "wrappingWidth": 340}}}%%
 flowchart TD
     A("<b>1. Pick an item</b><br/>BACKLOG.md, GitHub Issues, or beads")
     subgraph proposalRow[" "]

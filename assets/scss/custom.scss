@@ -162,20 +162,43 @@ body.colorscheme-dark .content .post .post-meta .tags .tag {
   text-shadow: none;
 }
 
+// Mermaid diagrams (config: layouts/_partials/body/extensions.html).
 .mermaid {
   margin: 2.5rem auto 3.5rem;
-  max-width: 54.5rem;
   overflow-x: auto;
   text-align: center;
   text-shadow: none;
   width: 100%;
 
+  // Hide the raw source until Mermaid has rendered it.
+  &:not([data-processed]) {
+    visibility: hidden;
+  }
+
+  // Mermaid (useMaxWidth) emits width="100%" plus an inline max-width equal
+  // to the diagram's natural width: it shrinks to fit but never upscales.
+  // Don't override that max-width here.
   svg {
     display: block;
     height: auto;
     margin: 0 auto;
-    max-width: 100% !important;
-    width: 100%;
+  }
+
+  // Labels are sized from a measurement taken outside the article, so the
+  // article's paragraph rules must not change how the text lays out here.
+  foreignObject {
+    overflow: visible;
+
+    p,
+    div,
+    span {
+      hyphens: manual;
+      letter-spacing: normal;
+      margin: 0;
+      text-align: center;
+      text-justify: none;
+      word-spacing: normal;
+    }
   }
 }
 

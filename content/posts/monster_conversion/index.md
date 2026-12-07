@@ -55,27 +55,6 @@ If you leave the target blank, the app first estimates level or CR and then appl
 The decision flow looks like this:
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": false,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#79c0ff",
-    "lineColor": "#8bb8e8",
-    "clusterBkg": "#142237",
-    "clusterBorder": "#4b6785",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "htmlLabels": false,
-    "nodeSpacing": 40,
-    "rankSpacing": 45
-  }
-}}%%
 flowchart TD
     A["Source stat block"] --> B{"Target level or CR<br/>chosen up front?"}
     B -->|Yes| C["Per-stat rules over<br/>target + role tier"]

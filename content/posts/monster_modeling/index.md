@@ -39,28 +39,7 @@ It's also why the two directions are two separate models rather than algebraic i
 For convenience, the app keeps direct rules based on the source level/CR for when no target is supplied. They're a fine fallback, but the target-first rules usually win, because they condition on a decision the GM actually wanted to make anyway.
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": false,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#79c0ff",
-    "lineColor": "#8bb8e8",
-    "clusterBkg": "#142237",
-    "clusterBorder": "#4b6785",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "htmlLabels": false,
-    "nodeSpacing": 40,
-    "rankSpacing": 45
-  }
-}}%%
-flowchart LR
+flowchart TD
     A["Source monster<br/>numeric stats"] --> D{"Conversion<br/>direction"}
     B["Chosen target<br/>level or CR"] --> D
     C["4e role<br/>source or destination"] --> D
@@ -224,27 +203,6 @@ Chaining saves through 5e's own formula — ability modifier plus proficiency bo
 The evaluation has to guard against a subtler trap, too. If I try a stack of feature sets and then report the best result on the same held-out folds, the test data has quietly helped choose the model. So the experiments use **nested cross-validation**: feature selection is repeated inside each outer training fold, and the outer test fold stays untouched until prediction. Pairs sharing either monster stay in the same fold so relatives can't leak across the split.
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": false,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#79c0ff",
-    "lineColor": "#8bb8e8",
-    "clusterBkg": "#142237",
-    "clusterBorder": "#4b6785",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "htmlLabels": false,
-    "nodeSpacing": 40,
-    "rankSpacing": 45
-  }
-}}%%
 flowchart TD
     A["Game-design hypothesis<br/>role, interaction, or max(...)"] --> B["Candidate features"]
     B --> C["Outer training fold only<br/>prune and add terms"]

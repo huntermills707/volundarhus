@@ -59,27 +59,6 @@ I could disable Windows locking, try to intercept system shortcuts, and audit ev
 The cleaner design is to give the window manager its own key:
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": false,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#79c0ff",
-    "lineColor": "#8bb8e8",
-    "clusterBkg": "#142237",
-    "clusterBorder": "#4b6785",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "htmlLabels": false,
-    "nodeSpacing": 40,
-    "rankSpacing": 45
-  }
-}}%%
 flowchart TD
     A["Right-thumb Win key"] --> B["F24"]
     B --> C{"KVM switch"}

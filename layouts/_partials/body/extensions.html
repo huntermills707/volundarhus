@@ -1,0 +1,61 @@
+{{/*
+  Site-wide Mermaid config. The theme's baseof loads mermaid.min.js and calls
+  initialize({startOnLoad: true}); this runs right after it (before the window
+  load event), turns that auto-start off, and renders once fonts are ready.
+
+  Posts should not repeat theme/color/font settings in a %%{init}%% block. A
+  per-diagram init is deep-merged over this, so keep those to layout tweaks
+  only (e.g. {"flowchart": {"curve": "linear"}}). In particular never set
+  fontFamily per post: Mermaid measures labels in a scratch element outside
+  the article, so the font it measures with must be the same one the page
+  renders with, or labels get clipped.
+*/}}
+{{- if .HasShortcode "mermaid" }}
+<script>
+  (() => {
+    if (!window.mermaid) return;
+    // Same stack as the theme's $font-family (themes/hugo-coder/assets/scss/_variables.scss).
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      fontFamily,
+      themeVariables: {
+        fontFamily,
+        fontSize: "16px",
+        background: "#1e2d47",
+        primaryColor: "#182840",
+        primaryTextColor: "#e6edf3",
+        primaryBorderColor: "#79c0ff",
+        secondaryColor: "#142237",
+        tertiaryColor: "#142237",
+        lineColor: "#8bb8e8",
+        textColor: "#e6edf3",
+        clusterBkg: "#142237",
+        clusterBorder: "#4b6785",
+        edgeLabelBackground: "#1e2d47",
+        titleColor: "#e6edf3",
+        noteBkgColor: "#234d75",
+        noteTextColor: "#f0f6fc",
+        noteBorderColor: "#79c0ff",
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "basis",
+        nodeSpacing: 45,
+        rankSpacing: 50,
+        padding: 16,
+        diagramPadding: 24,
+        wrappingWidth: 300,
+        useMaxWidth: true,
+      },
+    });
+    const render = () => mermaid.run({ querySelector: ".mermaid" });
+    // Measure only after the final fonts are in place.
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      if (document.readyState === "complete") render();
+      else window.addEventListener("load", render, { once: true });
+    });
+  })();
+</script>
+{{- end }}

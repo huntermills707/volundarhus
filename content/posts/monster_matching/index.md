@@ -22,27 +22,6 @@ In my earlier posts on [dice-rolling probabilities](/posts/dice_rolls) and [stat
 Those two questions became a project of their own. The eventual converter trains on 154 cross-edition pairs, but every pair sits at the end of a pipeline involving page geometry, OCR repair, parsers, aliases, metadata, and a final name-similarity check:
 
 {{< mermaid >}}
-%%{init: {
-  "theme": "base",
-  "htmlLabels": false,
-  "themeVariables": {
-    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
-    "fontSize": "16px",
-    "primaryColor": "#182840",
-    "primaryTextColor": "#e6edf3",
-    "primaryBorderColor": "#79c0ff",
-    "lineColor": "#8bb8e8",
-    "clusterBkg": "#142237",
-    "clusterBorder": "#4b6785",
-    "edgeLabelBackground": "#1e2d47"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "htmlLabels": false,
-    "nodeSpacing": 40,
-    "rankSpacing": 45
-  }
-}}%%
 flowchart TD
     A["4e Monster Manual<br/>text-layer PDF"] --> B["Split columns,<br/>cluster lines"]
     B --> C["479 complete<br/>stat blocks"]
