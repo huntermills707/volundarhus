@@ -9,6 +9,7 @@ authors = ['Hunter Mills']
 tags = ['mlops', 'hyperparameter-optimization', 'machine-learning', 'python', 'mlflow', 'optuna', 'ray']
 categories = ['Data Science']
 externalLink = ''
+series = ['Small-Data MLOps']
 +++
 
 [GitHub Repo](https://github.com/huntermills707/small_ml_hpo)
