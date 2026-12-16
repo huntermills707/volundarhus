@@ -20,3 +20,7 @@ I like systems that are reproducible, inspectable, and useful beyond a notebook.
 Away from the keyboard, my garden remains one of my favorite places to be, even though it hasn’t made it into my posts. Beets are my favorite; there’s something satisfying about watching them go from seed to plate. On weekends I’m usually rolling dice in a monthly D&D campaign or arguing over a board game. I also write generative music that reacts to ambient sound and environmental data, so no two listens are quite the same.
 
 I’m not one for buzzwords. I like clear, data-driven answers, and I’ll say so when I don’t know something. If you’re working on a hard problem and want a straight answer, feel free to reach out.
+
+{{< notice note "Disclaimer" >}}
+This is a personal website. I write, build, and maintain it in my own time, and the views expressed here are solely my own. Nothing on this site represents the opinions of my employer, past or present, or of anyone I’ve worked or collaborated with.
+{{< /notice >}}
