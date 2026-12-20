@@ -1,0 +1,6 @@
+# The series uses features merged into statsmodels main in December 2026
+# (NominalGEE/OrdinalGEE predict, NominalGEE and OrderedModel margins).
+# Pin to the commit the posts were written against until 0.16 is released.
+statsmodels @ git+https://github.com/statsmodels/statsmodels@b8a9950f11f91bc6e68c1fe29e0c189bed847e9a
+matplotlib>=3.9
+pandas>=2.2

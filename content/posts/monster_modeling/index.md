@@ -156,21 +156,21 @@ The training data is messy in several distinct ways. Some pairs are exact counte
 
 Ordinary least squares minimizes the sum of squared residuals:
 
-$$\hat\beta\_{\text{OLS}} = \arg\min\_{\beta} \\; \sum\_{i=1}^{n} \bigl(y\_i - \mathbf{x}\_i^{\top} \beta\bigr)^{2}$$
+$$\hat\beta_{\text{OLS}} = \arg\min_{\beta} \; \sum_{i=1}^{n} \bigl(y_i - \mathbf{x}_i^{\top} \beta\bigr)^{2}$$
 
-The squaring is what bites. A miss of 2 contributes 4 to the loss; a miss of 20 contributes 400. You can see the same problem in the estimating equation, where least squares settles at $\sum\_i r\_i \mathbf{x}\_i = 0$: each pair pushes on the coefficients with force proportional to its residual $r\_i$, with no cap. One exceptional monster — a deliberate redesign that moved a stat by 20 points — can drag a coefficient toward itself, and in a dataset of 154 pairs there isn't much of a crowd to outvote it.
+The squaring is what bites. A miss of 2 contributes 4 to the loss; a miss of 20 contributes 400. You can see the same problem in the estimating equation, where least squares settles at $\sum_i r_i \mathbf{x}_i = 0$: each pair pushes on the coefficients with force proportional to its residual $r_i$, with no cap. One exceptional monster — a deliberate redesign that moved a stat by 20 points — can drag a coefficient toward itself, and in a dataset of 154 pairs there isn't much of a crowd to outvote it.
 
-The final models use **Huber loss** instead, with sample weights $w\_i$ for how much I trust each pairing:
+The final models use **Huber loss** instead, with sample weights $w_i$ for how much I trust each pairing:
 
-$$L\_{\delta}(r) = \begin{cases} \tfrac{1}{2}\\, r^{2} & \text{if } |r| \le \delta, \\\\[2pt] \delta \bigl(|r| - \tfrac{1}{2}\\,\delta\bigr) & \text{if } |r| > \delta, \end{cases} \qquad \hat\beta\_{\text{Huber}} = \arg\min\_{\beta} \\; \sum\_{i=1}^{n} w\_i \\, L\_{\delta}\bigl(y\_i - \mathbf{x}\_i^{\top} \beta\bigr)$$
+$$L_{\delta}(r) = \begin{cases} \tfrac{1}{2}\, r^{2} & \text{if } |r| \le \delta, \\[2pt] \delta \bigl(|r| - \tfrac{1}{2}\,\delta\bigr) & \text{if } |r| > \delta, \end{cases} \qquad \hat\beta_{\text{Huber}} = \arg\min_{\beta} \; \sum_{i=1}^{n} w_i \, L_{\delta}\bigl(y_i - \mathbf{x}_i^{\top} \beta\bigr)$$
 
 The clearest way to see what this buys is the derivative of the loss:
 
-$$\psi\_{\delta}(r) = \frac{dL\_{\delta}}{dr} = \begin{cases} r & \text{if } |r| \le \delta, \\\\ \delta \\,\operatorname{sign}(r) & \text{if } |r| > \delta. \end{cases}$$
+$$\psi_{\delta}(r) = \frac{dL_{\delta}}{dr} = \begin{cases} r & \text{if } |r| \le \delta, \\ \delta \,\operatorname{sign}(r) & \text{if } |r| > \delta. \end{cases}$$
 
 Least squares uses $\psi(r) = r$, unbounded. Huber clips it at $\pm\delta$. Past the threshold, a monster can sit arbitrarily far from its prediction without pulling on the fit any harder — big misses still count, but their influence stops exploding. In scikit-learn's `HuberRegressor`, $\delta$ isn't a fixed number of stat points; it's scaled by a robust estimate of the residual scale, so `epsilon=1.35` works out to roughly 1.35 noise standard deviations. That's the classic value: about 95% of least squares' efficiency on clean data, with the tails defanged.
 
-The $w\_i$ in the objective is the other half of the story. Same-creature pairs get $w\_i = 1$; related cross-edition variants get $w\_i = \tfrac{1}{2}$, because their targets are inherently noisier. The two mechanisms do different jobs: Huber bounds the influence of an unusual *residual*, while sample weights encode how much I trust each *pairing*.
+The $w_i$ in the objective is the other half of the story. Same-creature pairs get $w_i = 1$; related cross-edition variants get $w_i = \tfrac{1}{2}$, because their targets are inherently noisier. The two mechanisms do different jobs: Huber bounds the influence of an unusual *residual*, while sample weights encode how much I trust each *pairing*.
 
 This is also not outlier deletion. A genuinely unusual monster stays in the fit, just with bounded pull. And robustness is no excuse for bad data: the pipeline still turned up real extraction errors, including an OCR-produced STR of 116 and several AC values of 1. Those need source-level fixes, not a more tolerant loss function. Huber can shrug at an exceptional monster; it can't tell an exceptional monster from a broken parse.
 
@@ -178,17 +178,17 @@ This is also not outlier deletion. A genuinely unusual monster stays in the fit,
 
 Ridge regression is the other lever people reach for, and it's worth being precise about how it differs:
 
-$$\hat\beta\_{\text{ridge}} = \arg\min\_{\beta} \\; \sum\_{i=1}^{n} \bigl(y\_i - \mathbf{x}\_i^{\top} \beta\bigr)^{2} + \lambda \lVert \beta \rVert\_{2}^{2} \qquad \Longrightarrow \qquad \hat\beta\_{\text{ridge}} = \bigl(X^{\top} X + \lambda I\bigr)^{-1} X^{\top} y$$
+$$\hat\beta_{\text{ridge}} = \arg\min_{\beta} \; \sum_{i=1}^{n} \bigl(y_i - \mathbf{x}_i^{\top} \beta\bigr)^{2} + \lambda \lVert \beta \rVert_{2}^{2} \qquad \Longrightarrow \qquad \hat\beta_{\text{ridge}} = \bigl(X^{\top} X + \lambda I\bigr)^{-1} X^{\top} y$$
 
 Look at what actually changed: every residual is still squared at full strength. The penalty shrinks the whole coefficient vector toward zero — and steadies it when inputs are collinear — but a redesign-heavy dragon still speaks at full volume in the gradient; everything it says just gets multiplied by a slightly smaller number. Ridge treats high-*variance* coefficients. Huber treats high-*influence* observations. Those are different diseases, and with only a handful of features per rule against 154 pairs, variance was never my bottleneck. (I did try ridge on its own earlier in the series; it didn't move results much.)
 
 You can combine them, and scikit-learn's Huber objective does exactly that:
 
-$$\hat\beta = \arg\min\_{\beta} \\; \sum\_{i=1}^{n} w\_i \\, L\_{\delta}\bigl(y\_i - \mathbf{x}\_i^{\top} \beta\bigr) + \alpha \lVert \beta \rVert\_{2}^{2}$$
+$$\hat\beta = \arg\min_{\beta} \; \sum_{i=1}^{n} w_i \, L_{\delta}\bigl(y_i - \mathbf{x}_i^{\top} \beta\bigr) + \alpha \lVert \beta \rVert_{2}^{2}$$
 
-| | Plain OLS | Ridge (OLS + $\lambda \lVert \beta \rVert\_2^2$) | Huber |
+| | Plain OLS | Ridge (OLS + $\lambda \lVert \beta \rVert_2^2$) | Huber |
 |:---|:---|:---|:---|
-| One wild pair's pull on the fit | unbounded ($\propto r\_i$) | still unbounded, slightly muted | capped at $\delta$ |
+| One wild pair's pull on the fit | unbounded ($\propto r_i$) | still unbounded, slightly muted | capped at $\delta$ |
 | Built to fix | — | variance, collinearity | heavy-tailed residuals |
 | Doesn't fix | outliers, collinearity | outliers | collinearity, broken data |
 

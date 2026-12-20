@@ -32,7 +32,7 @@ $$\Omega = D_1 \times D_2 \times \cdots \times D_n, \qquad N = |\Omega| = \prod_
 
 The probability of a stat value $x$ is just the fraction of ordered rolls that produce it:
 
-$$p_s(x) = P(X=x) = \frac{1}{N}\sum_{r \in \Omega} \mathbf{1}\\{f(r)=x\\}$$
+$$p_s(x) = P(X=x) = \frac{1}{N}\sum_{r \in \Omega} \mathbf{1}\{f(r)=x\}$$
 
 The indicator is 1 when the roll gives you $x$ and 0 otherwise. This is why the implementation uses `itertools.product`: it visits every single $r$, including the rolls that end up producing the same final value. `Counter` then groups those rolls by value before everything gets normalized.
 
@@ -49,7 +49,7 @@ def get_roll_probs(nobs, rolls):
 
 Once you have the exact probability mass function $p_s$, the four moments overlaid on the plots fall out of it directly:
 
-$$\mu = \sum_x x\\,p_s(x), \qquad \sigma = \sqrt{\sum_x (x-\mu)^2p_s(x)}$$
+$$\mu = \sum_x x\,p_s(x), \qquad \sigma = \sqrt{\sum_x (x-\mu)^2p_s(x)}$$
 
 $$\mathrm{skew} = \frac{\sum_x (x-\mu)^3p_s(x)}{\sigma^3}, \qquad \mathrm{kurt} = \frac{\sum_x (x-\mu)^4p_s(x)}{\sigma^4}$$
 
@@ -123,7 +123,7 @@ $$P(\mathrm{dis} = k) = \frac{2(21 - k) - 1}{400}$$
 
 Every advantage fact you've heard quoted at a table is sitting somewhere in that grid. The means are:
 
-$$E[\mathrm{adv}] = \sum\_{k=1}^{20} k \cdot \frac{2k-1}{400} = 13.825\\,, \qquad E[\mathrm{dis}] = 7.175$$
+$$E[\mathrm{adv}] = \sum_{k=1}^{20} k \cdot \frac{2k-1}{400} = 13.825\,, \qquad E[\mathrm{dis}] = 7.175$$
 
 So that's **+3.325 / −3.325** against the flat-d20 mean of 10.5. How much that helps depends on where the DC sits, though. At DC 11, advantage moves success from 50% to 75%, which works out to the same as a +5 bonus. At DC 20 it only moves 5% to 9.75%, worth less than +1. A natural 20 needs at least one 20 somewhere on the grid: 5% becomes **9.75%** with advantage and **0.25%** with disadvantage. Meeting DC 10 goes from 55% to **79.75%** with advantage, or **30.25%** with disadvantage.
 
@@ -147,7 +147,7 @@ $$C_R(n, r) = \binom{n + r - 1}{r} = \frac{(n + r - 1)!}{r!\,(n - 1)!}$$
 
 For six stats over 16 values that's $\binom{21}{6} = 54{,}264$ multisets instead of 16.8 million ordered arrays, roughly **309× fewer**. For "roll seven stats and drop the lowest," six stats are kept but seven are rolled:
 
-$$16^7 = 268{,}435{,}456 \\;\text{ordered arrays} \quad \longrightarrow \quad \binom{22}{7} = 170{,}544 \\;\text{multisets}$$
+$$16^7 = 268{,}435{,}456 \;\text{ordered arrays} \quad \longrightarrow \quad \binom{22}{7} = 170{,}544 \;\text{multisets}$$
 
 That's about **1,574× fewer** iterations, and it doesn't even count the extra merging that happens after the drop.
 
@@ -159,7 +159,7 @@ and its probability is that ordering count times the product of the independent 
 
 $$p_c(S) = h(S)\prod_v p_s(v)^{c_v}$$
 
-For example, $\\{15,15,14,13,12,8\\}$ stands in for $6!/2! = 360$ ordered arrays. The code computes its probability once and multiplies by 360 instead of visiting all 360 arrays. Summing $p_c(S)$ over every multiset gets you back to 1. Leave out $h(S)$ and you'll silently get the wrong distribution.
+For example, $\{15,15,14,13,12,8\}$ stands in for $6!/2! = 360$ ordered arrays. The code computes its probability once and multiplies by 360 instead of visiting all 360 arrays. Summing $p_c(S)$ over every multiset gets you back to 1. Leave out $h(S)$ and you'll silently get the wrong distribution.
 
 The implementation does the adjustment while it accumulates:
 
@@ -173,9 +173,9 @@ Here `get_stat_dup` computes $h(S)$, `get_stat_prob` computes the product of per
 
 "Replace the lowest stat with 18" collapses things one more time. The operation removes one copy of the minimum and inserts an 18:
 
-$$g_{\text{replace}}(Y) = \bigl(Y \setminus \\{\min Y\\}\bigr) \cup \\{18\\}$$
+$$g_{\text{replace}}(Y) = \bigl(Y \setminus \{\min Y\}\bigr) \cup \{18\}$$
 
-This replaces only one stat, even when several are tied for lowest. It doesn't turn every low stat into an 18. The mapping is many-to-one: $\\{6,9,10,12,14,15\\}$ and $\\{7,9,10,12,14,15\\}$ both become $\\{9,10,12,14,15,18\\}$. Since `combo_probs` is keyed by the modified array, both contributions land in the same bucket. The two optimizations are doing different jobs here: combinations cut down the number of loop iterations, while merging modified arrays cuts down the number of output buckets and the work of aggregating them afterward. Merging doesn't remove the original combination iterations.
+This replaces only one stat, even when several are tied for lowest. It doesn't turn every low stat into an 18. The mapping is many-to-one: $\{6,9,10,12,14,15\}$ and $\{7,9,10,12,14,15\}$ both become $\{9,10,12,14,15,18\}$. Since `combo_probs` is keyed by the modified array, both contributions land in the same bucket. The two optimizations are doing different jobs here: combinations cut down the number of loop iterations, while merging modified arrays cuts down the number of output buckets and the work of aggregating them afterward. Merging doesn't remove the original combination iterations.
 
 The limit of the trick is exactly its premise. If a rule is order-dependent, say "assign stats to abilities in the order rolled," or anything where the first stat means something the sixth doesn't, then a multiset doesn't carry enough information anymore. At that point you need ordered arrays, a different state representation, or simulation. The common unordered stat-generation rules happen to be exactly the cases where combinations shine.
 

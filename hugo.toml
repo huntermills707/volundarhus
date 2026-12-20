@@ -15,6 +15,14 @@ pagerSize = 20
 [markup.highlight]
 style = "nord"
 
+# Hand LaTeX to KaTeX untouched. Without this, goldmark processes math as
+# Markdown first and eats backslash escapes (\, \{ \\) and underscores.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
+
 [params]
   author = "Hunter Mills"
   info = "Data Scientist | ML Engineer | Mentor | Tinkerer"
