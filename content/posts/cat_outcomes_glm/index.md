@@ -14,9 +14,9 @@ externalLink = ''
 series = ['Categorical Outcomes in statsmodels']
 +++
 
-<!-- TODO: personal hook: why this series, and the gap between "fit a model" and "report something a stakeholder can use". -->
+Fitting a logit, an ordered logit or a multinomial model in statsmodels takes a line or two. The hard part is everything around that line: which model the outcome actually calls for, what its coefficients mean, and how to turn them into something a stakeholder can act on. "The log-odds rise by 0.5" is a correct answer that nobody can use. "The probability rises by about 13 points, more for some people than others" is one they can.
 
-This series is a tutorial on regression for categorical outcomes in statsmodels: what the models assume, how they're estimated, and how to use them. It starts where everything else is built: the generalized linear model.
+This series is a tutorial on regression for categorical outcomes: what the models assume, how they're estimated, and how to use them in statsmodels. It starts where everything else is built: the generalized linear model.
 
 All figures and numbers in the series are reproduced by the [scripts for this series](https://github.com/huntermills707/volundarhus/tree/main/scripts/categorical_outcomes).
 
