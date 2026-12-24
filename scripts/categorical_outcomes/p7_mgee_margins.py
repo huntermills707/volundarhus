@@ -1,4 +1,4 @@
-"""Post 7: marginal effects for NominalGEE and (by hand) OrdinalGEE."""
+"""Post 7: marginal effects for NominalGEE and OrdinalGEE."""
 
 import numpy as np
 import pandas as pd
@@ -61,21 +61,43 @@ fig.supxlabel("average marginal effect, 95% CI", color=TEXT_2, fontsize=10,
 fig.tight_layout()
 save(fig, BUNDLE, "nominal_ame.png")
 
-# --- OrdinalGEE: get_margeff is on the expanded scale -------------------
+# --- OrdinalGEE: per-level effects --------------------------------------
 og = OrdinalGEE(df["yord"], X, df["id"],
                 cov_struct=sm.cov_struct.GlobalOddsRatio("ordinal")).fit()
-print(og.get_margeff().summary_frame().round(4))
+me_og = og.get_margeff(dummy=True)
+print(me_og.summary())
+ord_gee = ci_frame(me_og)
+print("sum over levels (must be 0):", me_og.margeff.sum(1).round(12))
 
-# --- per-category AMEs by hand: delta method on predict -----------------
-# This block is printed verbatim in the post.
-def per_level_ame(results, X, slopes=(), contrasts=(), h=1e-5):
+om = OrderedModel(df["yord"], X, distr="logit").fit(method="bfgs", disp=False)
+om_me = ci_frame(om.get_margeff(dummy=True))
+print(om_me.round(4))
+print("SE ratio, OrdinalGEE robust / OrderedModel naive (trt):",
+      (ord_gee.xs("trt", level="var").se
+       / om_me.xs("trt", level="var").se).round(3).tolist())
+
+# under independence, OrdinalGEE is the OrderedModel fit
+oi = OrdinalGEE(df["yord"], X, df["id"]).fit()           # OrdinalIndependence
+omc = OrderedModel(df["yord"], X, distr="logit").fit(
+    method="bfgs", disp=False, gtol=1e-8, maxiter=500,
+    cov_type="cluster", cov_kwds={"groups": df["id"]})
+me_oi, me_omc = oi.get_margeff(dummy=True), omc.get_margeff(dummy=True)
+print("independence: max |effect diff|",
+      np.abs(me_oi.margeff - me_omc.margeff).max(),
+      " SE ratio range", (me_oi.margeff_se / me_omc.margeff_se).min().round(3),
+      (me_oi.margeff_se / me_omc.margeff_se).max().round(3))
+
+# --- offsets: delta method on predict -----------------------------------
+# This function is printed verbatim in the post.
+def per_level_ame(results, X, slopes=(), contrasts=(), offset=None, h=1e-5):
     """Per-level AMEs and delta-method SEs from any model whose
     predict(params, exog) returns one column per level."""
     X0 = X.to_numpy(float)
     pos = {c: i for i, c in enumerate(X.columns)}
+    kwds = {} if offset is None else {"offset": offset}
 
     def probs(params, exog):
-        return np.asarray(results.model.predict(params, exog=exog))
+        return np.asarray(results.model.predict(params, exog=exog, **kwds))
 
     def ame(params):
         out = []
@@ -95,38 +117,25 @@ def per_level_ame(results, X, slopes=(), contrasts=(), h=1e-5):
     V = J @ results.cov_params().to_numpy() @ J.T
     return ame(p), np.sqrt(np.diag(V))
 
-est, se = per_level_ame(og, X, slopes=["x", "time"], contrasts=["trt"])
+# without an offset it must reproduce the built-in effects
+for name, res, design in [("OrdinalGEE", og, X), ("OrderedModel", om, X),
+                          ("NominalGEE", ng, Xc)]:
+    e, s = per_level_ame(res, design, slopes=["x", "time"], contrasts=["trt"])
+    m = res.get_margeff(dummy=True)
+    print(f"by hand vs get_margeff, {name}: max |effect diff|",
+          np.abs(e - m.margeff.ravel()).max(),
+          " max |se diff|", np.abs(s - m.margeff_se.ravel()).max())
 
+# --- Figure 2: OrdinalGEE (robust) vs OrderedModel (naive) ---------------
 K = 4
-idx = pd.MultiIndex.from_product([["x", "time", "trt"], range(K)],
-                                 names=["var", "level"])
-ord_gee = pd.DataFrame({"effect": est, "se": se}, index=idx)
-ord_gee["lo"] = ord_gee.effect - 1.96 * ord_gee.se
-ord_gee["hi"] = ord_gee.effect + 1.96 * ord_gee.se
-print(ord_gee.round(4))
-print("sum over levels (must be 0):",
-      ord_gee.effect.groupby(level="var").sum().round(12).to_dict())
-
-om = OrderedModel(df["yord"], X, distr="logit").fit(method="bfgs", disp=False)
-om_me = ci_frame(om.get_margeff(dummy=True))
-print(om_me.round(4))
-
-# the same hand-rolled delta method reproduces OrderedModel.get_margeff
-e_om, s_om = per_level_ame(om, X, slopes=["x", "time"], contrasts=["trt"])
-me_om = om.get_margeff(dummy=True)
-print("by hand vs get_margeff, OrderedModel: max |effect diff|",
-      np.abs(e_om - me_om.margeff.ravel()).max(),
-      " max |se diff|", np.abs(s_om - me_om.margeff_se.ravel()).max())
-
-# --- Figure 2: OrdinalGEE (robust, by hand) vs OrderedModel (naive) ------
 fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.5), sharey=True)
 for ax, var in zip(axes, ["x", "trt"]):
     for j in range(K):
         r1 = om_me.loc[(j, var)]
-        r2 = ord_gee.loc[(var, j)]
+        r2 = ord_gee.loc[(j, var)]
         for k, (r, c, name) in enumerate([
                 (r1, ORANGE, "OrderedModel, naive SE"),
-                (r2, BLUE, "OrdinalGEE, robust SE (by hand)")]):
+                (r2, BLUE, "OrdinalGEE, robust SE")]):
             yy = j + (k - 0.5) * 0.3
             ax.plot([r.lo, r.hi], [yy, yy], color=c, lw=2,
                     solid_capstyle="round", label=name if j == 0 else None)
@@ -145,9 +154,24 @@ fig.tight_layout()
 save(fig, BUNDLE, "ordinal_ame.png")
 
 # --- offsets ------------------------------------------------------------
-ng_off = NominalGEE(df["ynom"], Xc, df["id"],
-                    offset=np.full(len(df), 0.1)).fit()
-try:
-    ng_off.get_margeff()
-except NotImplementedError as e:
-    print("NominalGEE offset ->", e)
+my_offset = np.full(len(df), 0.1)
+ng_off = NominalGEE(df["ynom"], Xc, df["id"], offset=my_offset).fit()
+og_off = OrdinalGEE(df["yord"], X, df["id"], offset=my_offset).fit()
+for name, res, design in [("NominalGEE", ng_off, Xc),
+                          ("OrdinalGEE", og_off, X)]:
+    try:
+        res.get_margeff()
+    except NotImplementedError as e:
+        print(name, "offset ->", e)
+    e, s = per_level_ame(res, design, slopes=["x", "time"],
+                         contrasts=["trt"], offset=my_offset)
+    print(name, "by hand with offset:", e.round(4)[:4], s.round(4)[:4])
+
+# --- limitations: get_prediction ----------------------------------------
+for name, res, new in [("NominalGEE", ng, Xc.iloc[:2]),
+                       ("OrdinalGEE", og, X.iloc[:2])]:
+    try:
+        res.get_prediction(exog=new)
+        print(name, "get_prediction works now: update the post")
+    except (TypeError, ValueError) as e:
+        print(name, "get_prediction ->", type(e).__name__, e)

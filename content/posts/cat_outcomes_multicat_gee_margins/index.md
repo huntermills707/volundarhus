@@ -4,8 +4,8 @@ math = true
 date = 2026-12-24T08:00:00-08:00
 title = 'Categorical Outcomes, Part 7: Marginal Effects for Multicategory GEE'
 seoTitle = 'NominalGEE and OrdinalGEE Marginal Effects in statsmodels'
-description = "Per-category marginal effects for clustered nominal outcomes with NominalGEE.get_margeff, and a delta-method recipe for per-level OrdinalGEE effects."
-abstract = 'The last part of a tutorial series on categorical outcomes in statsmodels brings marginal effects to clustered multicategory outcomes. NominalGEE.get_margeff returns per-category marginal effects with cluster-robust standard errors. The post derives them and shows they equal MNLogit effects with a cluster-robust covariance under independence. OrdinalGEE.get_margeff works on the expanded threshold scale and is deprecated for more than two categories, so the post gives a delta-method recipe for per-level OrdinalGEE effects, checked against OrderedModel. It ends with limitations to know about and a summary of the series.'
+description = "Per-category marginal effects with cluster-robust standard errors for clustered nominal and ordinal outcomes, using NominalGEE and OrdinalGEE in statsmodels."
+abstract = 'The last part of a tutorial series on categorical outcomes in statsmodels brings marginal effects to clustered multicategory outcomes. NominalGEE.get_margeff and OrdinalGEE.get_margeff return per-category marginal effects with cluster-robust standard errors. The post derives them, shows that under independence they reproduce the MNLogit and OrderedModel effects, and gives a delta-method recipe for effects with an offset. It ends with limitations to know about and a summary of the series.'
 slug = ''
 authors = ['Hunter Mills']
 tags = ['python', 'statistics', 'statsmodels', 'gee', 'marginal-effects', 'categorical-data']
@@ -33,7 +33,7 @@ $$
 \qquad \widehat V_{\text{robust}} = B^{-1} M B^{-1}.
 $$
 
-The result has the same layout as `MNLogit.get_margeff`: `margeff` has shape `(k_effects, J)`, and `summary()` prints one block per category. For a binary response, it keeps the single column a binomial GEE gives: the effect on $P(\text{smallest category})$.
+The result has the same layout as `MNLogit.get_margeff`: `margeff` has shape `(k_effects, J)`, and `summary()` prints one block per category. A binary response gives a single column, the effect on $P(\text{smallest category})$. For a 0/1 outcome that is $P(y = 0)$, so the sign is flipped relative to a binomial `GEE`.
 
 ### Example
 
@@ -68,38 +68,58 @@ The model-based (naive) SEs are not equivalent. For `trt`, which is constant wit
 
 ![Per-category AMEs: MNLogit naive SEs vs NominalGEE robust SEs](nominal_ame.png)
 
-So why use `NominalGEE`? It gives you the same estimand with the same interface as `OrdinalGEE` and binomial GEE, plus GEE's options: `cov_type="bias_reduced"` for few clusters (Part 5), `weights=` for inverse-probability weighting under dropout, and `predict`, `get_prediction` and `get_margeff` that all agree on the reference category.
+So why use `NominalGEE`? It gives you the same estimand with the same interface as `OrdinalGEE` and binomial GEE, plus GEE's options: `cov_type="bias_reduced"` for few clusters (Part 5), `weights=` for inverse-probability weighting under dropout, and `predict` and `get_margeff` that agree on the category order.
 
-## OrdinalGEE: the built-in method measures the wrong thing
+## OrdinalGEE: per-level effects
 
-`OrdinalGEE.get_margeff` works on the expanded design from Part 6. It treats the cutpoint indicators as covariates and averages $\partial P(y > c)/\partial x$ over the cutpoints:
+Part 6's cumulative model is $\operatorname{logit} P(y > c) = \theta_c + x^\top\beta$, so each level's probability is a difference of two neighbouring cutpoints. With $f$ the derivative of the inverse link,
+
+$$
+\frac{\partial P(y = j)}{\partial x_k} = \bigl\{f(\theta_{j-1} + x^\top\beta) - f(\theta_j + x^\top\beta)\bigr\}\,\beta_k, \qquad j = 0, \dots, J-1,
+$$
+
+where the $f$ terms for $\theta_{-1}$ and $\theta_{J-1}$ are zero. The lowest level's effect has the opposite sign to $\beta_k$ and the highest level's has the same sign. In between, the sign depends on $x$, as in Part 4.
+
+{{< notice note "Version" >}}
+`OrdinalGEE.get_margeff` with more than two categories requires statsmodels 0.16 or newer (the development version, as above). Check which you have: 0.15.0 runs without any warning and returns something else. It lists the threshold indicators `I(y>c)` as if they were covariates, and each covariate's number is $\partial P(y > c)/\partial x$ averaged over the cutpoints, not the effect on any level.
+{{< /notice >}}
 
 ```python
-og.get_margeff().summary_frame()
-#            dy/dx   Std. Err.
-# I(y>0.0)  0.0442    0.0282     <- "effect" of a threshold indicator
-# I(y>1.0) -0.1498    0.0272
-# I(y>2.0) -0.3545    0.0258
-# x         0.1233    0.0106     <- dP(y > c)/dx, averaged over c
+og = OrdinalGEE(df["yord"], X, df["id"],
+                cov_struct=sm.cov_struct.GlobalOddsRatio("ordinal")).fit()
+me = og.get_margeff(dummy=True)
+me.margeff.shape        # (3, 4): k_effects x J
+me.summary()
 ```
 
-That's neither a per-level effect nor a quantity anyone asks for. statsmodels deprecates it: for more than two categories it emits a `FutureWarning` and is scheduled to raise `NotImplementedError` after 0.18.
+| AME on $P(\cdot)$ | $y = 0$ | $y = 1$ | $y = 2$ | $y = 3$ |
+|---|---|---|---|---|
+| x | −0.123 (0.011) | −0.016 (0.004) | +0.031 (0.005) | +0.108 (0.010) |
+| trt (discrete) | −0.099 (**0.034**) | −0.013 (0.005) | +0.025 (0.009) | +0.087 (**0.030**) |
+| trt, OrderedModel naive | −0.099 (**0.023**) | −0.013 (0.004) | +0.025 (0.007) | +0.087 (**0.021**) |
 
-### Per-level effects by hand
+The `trt` effects are nearly the same in both models, and each row sums to zero across levels. The cluster-robust `trt` SEs are 32% to 46% larger:
 
-The per-level effect is a smooth function of the parameters, so the Part 2 recipe applies directly. Write the AMEs as $h(\theta, \beta)$ using `model.predict`, differentiate numerically, and sandwich the robust covariance:
+![Per-level AMEs: OrderedModel naive vs OrdinalGEE robust](ordinal_ame.png)
+
+The `MNLogit` check has an ordinal twin. With `OrdinalIndependence` (the default), the effects match `OrderedModel`'s. The SEs are within 2.5% of its cluster-robust ones, not identical, because the two sandwiches use different information matrices.
+
+## Offsets, one last time
+
+Every multicategory `get_margeff` here refuses an offset: `NotImplementedError: Margins with offset are not available.` That's defensible. An effect "at the offset" requires choosing which offset (observed values, zero, a reference value), and the method shouldn't guess. Once you've chosen, the effect is a smooth function of the parameters, so the Part 2 recipe applies. Write the AMEs as $h(\theta, \beta)$ using `model.predict`, differentiate numerically, and sandwich the robust covariance:
 
 ```python
 from statsmodels.tools.numdiff import approx_fprime
 
-def per_level_ame(results, X, slopes=(), contrasts=(), h=1e-5):
+def per_level_ame(results, X, slopes=(), contrasts=(), offset=None, h=1e-5):
     """Per-level AMEs and delta-method SEs from any model whose
     predict(params, exog) returns one column per level."""
     X0 = X.to_numpy(float)
     pos = {c: i for i, c in enumerate(X.columns)}
+    kwds = {} if offset is None else {"offset": offset}
 
     def probs(params, exog):
-        return np.asarray(results.model.predict(params, exog=exog))
+        return np.asarray(results.model.predict(params, exog=exog, **kwds))
 
     def ame(params):
         out = []
@@ -119,31 +139,19 @@ def per_level_ame(results, X, slopes=(), contrasts=(), h=1e-5):
     V = J @ results.cov_params().to_numpy() @ J.T
     return ame(p), np.sqrt(np.diag(V))
 
-est, se = per_level_ame(og, X, slopes=["x", "time"], contrasts=["trt"])
+est, se = per_level_ame(og_offset, X, slopes=["x", "time"],
+                        contrasts=["trt"], offset=my_offset)
 ```
 
-**Check the recipe first.** On an `OrderedModel` fit, `per_level_ame(om, X, ...)` reproduces `OrderedModel.get_margeff(dummy=True)` from Part 4 to $10^{-12}$ in the effects and $3\times10^{-8}$ in the SEs. Then on `OrdinalGEE` with `GlobalOddsRatio("ordinal")`:
-
-| AME on $P(\cdot)$ | $y = 0$ | $y = 1$ | $y = 2$ | $y = 3$ |
-|---|---|---|---|---|
-| x | −0.123 (0.011) | −0.016 (0.004) | +0.031 (0.005) | +0.108 (0.010) |
-| trt (discrete) | −0.099 (**0.034**) | −0.013 (0.005) | +0.025 (0.009) | +0.087 (**0.030**) |
-| trt, OrderedModel naive | −0.099 (**0.023**) | −0.013 (0.004) | +0.025 (0.007) | +0.087 (**0.021**) |
-
-The effects agree, and each row sums to zero across levels. The cluster-level `trt` SEs are about 45% larger:
-
-![Per-level AMEs: OrderedModel naive vs OrdinalGEE robust (delta method by hand)](ordinal_ame.png)
-
-## Offsets, one last time
-
-Every multicategory `get_margeff` here refuses an offset: `NotImplementedError: Margins with offset are not available.` That's defensible. An effect "at the offset" requires choosing which offset (observed values, zero, a reference value), and the method shouldn't guess. The by-hand recipe handles it: pass the offset you mean to `model.predict(params, exog=..., offset=...)` inside `probs`. As Part 2 showed, the *exposure* path in GLM and GEE doesn't refuse. It silently reports the rate scale.
+Without an offset, it reproduces `og.get_margeff(dummy=True)` to $10^{-12}$ in the effects and $10^{-8}$ in the SEs, which is a good test before trusting it with one. As Part 2 showed, the *exposure* path in GLM and GEE doesn't refuse. It silently reports the rate scale.
 
 ## Limitations to know about
 
-- **No per-level `OrdinalGEE.get_margeff`.** Use the recipe above.
+- **`get_prediction` doesn't work** for a multicategory `NominalGEE` or `OrdinalGEE`. It raises on new data. With no arguments, `NominalGEE` still raises and `OrdinalGEE` returns $P(y > c)$ on the expanded rows. Use `predict`.
+- **The AME average ignores `weights=`.** The fit is weighted, but the effects are a plain mean over the observed rows. For a weighted average, use `np.average` in the recipe above.
 - `OrdinalGEEResults.plot_distribution` uses the logistic function regardless of the link, and ignores offsets.
 - **No local odds ratio working dependence**, as in R's `multgee`. `NominalGEE` has no valid non-independence option.
-- **Inconsistent labels.** `GEEMargins.summary_frame()` labels its upper confidence bound `Cont. Int. Hi.`, where `DiscreteMargins` uses `Conf. Int. Hi.`. `NominalGEE` labels its blocks `y=0.0` where `MNLogit` uses `y=0`. Code that indexes one by name breaks on the other, so select columns by position.
+- **Inconsistent labels.** `GEEMargins.summary_frame()` labels its upper confidence bound `Cont. Int. Hi.`, where `DiscreteMargins` uses `Conf. Int. Hi.`. `NominalGEE` and `OrdinalGEE` label their blocks `y=0.0` where `MNLogit` and `OrderedModel` use `y=0`. Code that indexes one by name breaks on the other, so select columns by position.
 
 ## The series in one table
 
@@ -152,6 +160,6 @@ Every multicategory `get_margeff` here refuses an offset: `NotImplementedError: 
 | binary | `GLM(Binomial)`, `Logit` | `GEE(Binomial)` | `get_margeff` |
 | count / rate | `GLM(Poisson, exposure=)` | `GEE(Poisson, exposure=)` | `get_margeff` (rate scale!) |
 | nominal | `MNLogit` | `NominalGEE` + `NominalIndependence` | `get_margeff` |
-| ordinal | `OrderedModel` | `OrdinalGEE` + `GlobalOddsRatio("ordinal")` | `OrderedModel.get_margeff`; by hand for `OrdinalGEE` |
+| ordinal | `OrderedModel` | `OrdinalGEE` + `GlobalOddsRatio("ordinal")` | `get_margeff` |
 
 The through-line of the series is to choose the mean model for the outcome, then interpret it on the probability scale. GLMs handle binary and count outcomes; `MNLogit` and `OrderedModel` add nominal and ordinal categories; GEE carries all four to clustered data with population-averaged estimands and robust uncertainty. In every case, coefficients are only the midpoint: report predicted probabilities or per-category effects, name the population and exposure scale, and check the assumptions behind the standard errors.

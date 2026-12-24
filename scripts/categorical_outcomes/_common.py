@@ -191,7 +191,8 @@ def ci_frame(margins) -> pd.DataFrame:
     DiscreteMargins labels the upper bound "Conf. Int. Hi." while GEEMargins
     labels it "Cont. Int. Hi.", so select the columns by position.
     Multi-equation frames are re-indexed as (level position, variable):
-    NominalGEE labels its blocks "y=0.0" where MNLogit says "y=0".
+    NominalGEE and OrdinalGEE label their blocks "y=0.0" where MNLogit says
+    "y=0".
     """
     sf = margins.summary_frame()
     out = sf.iloc[:, [0, 1, 4, 5]].copy()

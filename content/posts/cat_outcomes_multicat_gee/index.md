@@ -73,7 +73,7 @@ For ordered categories, "a high response at time $s$ goes with a high response a
 
 ### Nominal: use NominalIndependence
 
-For unordered categories, one odds ratio for every pair $(j, k)$ makes little sense, and in practice the implied working covariance is often not positive semidefinite. statsmodels deprecates `GlobalOddsRatio("nominal")`. It currently gives a `FutureWarning` and is scheduled to raise after 0.18. On the simulated data below, it projected a non-PSD working covariance 3,271 times and then raised `ValueError: array must not contain infs or NaNs`. With another seed, it ran to the iteration limit instead. The recommended setup is `NominalIndependence` (the default) with the robust covariance (the default). This is valid under any within-cluster dependence, because the sandwich doesn't need the working covariance to be right.
+For unordered categories, one odds ratio for every pair $(j, k)$ makes little sense, and in practice the implied working covariance is often not positive semidefinite. statsmodels deprecates `GlobalOddsRatio("nominal")`. It currently gives a `FutureWarning` and is scheduled to raise after 0.18. On the simulated data below, it projected a non-PSD working covariance more than a thousand times and then raised a `ValueError`. With another seed, it ran to the iteration limit instead. The recommended setup is `NominalIndependence` (the default) with the robust covariance (the default). This is valid under any within-cluster dependence, because the sandwich doesn't need the working covariance to be right.
 
 ## Two equivalences
 
