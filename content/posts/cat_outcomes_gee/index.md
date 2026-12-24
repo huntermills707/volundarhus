@@ -149,7 +149,7 @@ pois = smf.gee("count ~ x + time + trt", "id", df, family=sm.families.Poisson(),
 pois.get_margeff().margeff     # rate scale: exposure set to 1
 ```
 
-The fitted rate ratios are close to the truth ($\hat\beta_x = 0.419$ vs 0.4, $\hat\beta_{\text{time}} = 0.104$ vs 0.1). `get_margeff` returns 0.489 for `x`: the effect on the *rate*. The AME on the expected *count* at the observed follow-up is 0.793. Report the one your reader means, and say which it is.
+The fitted log rate ratios are close to the truth ($\hat\beta_x = 0.419$ vs 0.4, $\hat\beta_{\text{time}} = 0.104$ vs 0.1). `get_margeff` returns 0.489 for `x`: the effect on the *rate*. The AME on the expected *count* at the observed follow-up is 0.793. Report the one your reader means, and say which it is.
 
 ## Modelling concerns
 

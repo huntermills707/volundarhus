@@ -20,13 +20,13 @@ GEE needs two things: a mean model, and a working covariance for the responses i
 
 ## Two marginal models
 
-**Ordinal.** For cutpoints $c = 1, \dots, J-1$, define $Y_{itc} = \mathbf 1\{y_{it} > c\}$ and model
+**Ordinal.** For categories $0, \dots, J-1$ and cutpoints $c = 0, \dots, J-2$, define $Y_{itc} = \mathbf 1\{y_{it} > c\}$ and model
 
 $$
 \operatorname{logit} P(y_{it} > c \mid x_{it}) = \theta_c + x_{it}^\top\beta .
 $$
 
-This is the cumulative logit of Part 4 written for the upper tail, so $\theta_c = -t_c$ and $\beta$ has the same sign. `OrdinalGEE` adds the cutpoint indicators `I(y>c)` itself. Don't pass a constant: it's perfectly collinear with the indicators, and unlike `OrderedModel`, `OrdinalGEE` doesn't reject it.
+This is the cumulative logit of Part 4 written for the upper tail, so $\theta_c = -t_{c+1}$ and $\beta$ has the same sign. `OrdinalGEE` adds the cutpoint indicators `I(y>c)` itself. Don't pass a constant: it's perfectly collinear with the indicators, and unlike `OrderedModel`, `OrdinalGEE` doesn't reject it.
 
 **Nominal.** For categories $j = 1, \dots, J-1$, with the **last** category $J$ as reference, define $Y_{itj} = \mathbf 1\{y_{it} = j\}$ and model
 
@@ -144,10 +144,10 @@ These are **population-averaged** probabilities, $E_u[P(y = j \mid x, u)]$, not 
 The threshold intercepts in `OrdinalGEE` are **not constrained** to decrease, unlike `OrderedModel`'s log-increment parameterization. Then
 
 $$
-P(y = j) = S_{j-1} - S_j = \operatorname{expit}(\theta_j + x^\top\beta) - \operatorname{expit}(\theta_{j+1} + x^\top\beta)
+P(y = j) = S_{j-1} - S_j = \operatorname{expit}(\theta_{j-1} + x^\top\beta) - \operatorname{expit}(\theta_j + x^\top\beta)
 $$
 
-is negative whenever $\theta_{j+1} > \theta_j$. With well-separated categories the fit won't do this. With sparse middle categories or extrapolation, it can. `predict` warns when it happens. Forcing $\theta_2 = \theta_1 + 0.3$:
+is negative whenever $\theta_j > \theta_{j-1}$. With well-separated categories the fit won't do this. With sparse middle categories or extrapolation, it can. `predict` warns when it happens. Forcing $\theta_1 = \theta_0 + 0.3$:
 
 ```text
 [[0.4447, -0.0723, 0.4835, 0.1441], ...]

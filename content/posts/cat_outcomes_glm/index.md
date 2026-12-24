@@ -22,7 +22,7 @@ All figures and numbers in the series are reproduced by the [scripts for this se
 
 ## Why not linear regression?
 
-Suppose the outcome is binary: a student applies to graduate school or doesn't. Ordinary least squares on a 0/1 outcome, the *linear probability model*, fits $P(y = 1 \mid x) = x^\top\beta$ directly. It's easy to read, and it goes wrong in three ways:
+Suppose the outcome is binary: a student is at least somewhat likely to apply to graduate school or isn't. Ordinary least squares on a 0/1 outcome, the *linear probability model*, fits $P(y = 1 \mid x) = x^\top\beta$ directly. It's easy to read, and it goes wrong in three ways:
 
 1. **Predictions escape $[0, 1]$.** A straight line through a probability eventually predicts $-0.1$ or $1.2$.
 2. **The variance isn't constant.** For a Bernoulli outcome, $\operatorname{Var}(y \mid x) = p(1 - p)$, which changes with $x$. OLS standard errors assume it doesn't.
@@ -119,7 +119,7 @@ The links put coefficients on different scales, so **don't compare raw coefficie
 - **Rare events.** The MLE of a logit is biased away from zero in small samples with few events, and the Wald test is unreliable there. Prefer likelihood-ratio tests and profile intervals.
 - **Dispersion.** A Bernoulli outcome has no free dispersion: $\phi = 1$ is forced, and "overdispersion" in ungrouped binary data is really unmodelled heterogeneity or clustering. Grouped binomial and Poisson outcomes *can* be overdispersed: estimate the scale (`fit(scale="X2")`), switch to a negative binomial, or use robust or cluster-robust covariances.
 - **Link misspecification** rarely moves fitted probabilities in the middle of the data, but it can change extrapolations and tail predictions.
-- **Independence.** The variance $\phi V(\mu_i)$ assumes observations are independent. Repeated measures on the same person, or people in the same clinic, violate that, and the model-based standard errors are then too small.
+- **Independence.** The model-based covariance assumes observations are independent. Repeated measures on the same person, or people in the same clinic, violate that, and the model-based standard errors are then too small.
 
 ## Offsets and exposures
 

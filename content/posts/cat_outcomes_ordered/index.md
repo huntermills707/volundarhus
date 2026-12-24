@@ -19,7 +19,7 @@ Some categories come in order: a Likert item from *strongly disagree* to *strong
 There are two easy ways to keep all three levels, and both are wrong in opposite directions:
 
 - **Code the levels 1, 2, 3 and use linear regression.** This assumes the gaps are equal: moving from *unlikely* to *somewhat likely* counts the same as moving from *somewhat* to *very*. Nothing in the data says so. It also inherits every problem of the linear probability model from Part 1.
-- **Treat them as unordered and use the [multinomial logit]({{< ref "cat_outcomes_mnlogit" >}}).** This ignores the order entirely. It spends $J-1$ coefficients per covariate and allows patterns an ordered outcome shouldn't show, such as a covariate that pushes people toward both extremes at once.
+- **Treat them as unordered and use the [multinomial logit]({{< ref "cat_outcomes_mnlogit" >}}).** This ignores the order entirely. It spends $J-1$ coefficients per covariate and allows patterns the cumulative-link model rules out, such as a covariate that pushes people toward both extremes at once.
 
 The **cumulative-link model** is the middle ground. It uses the order but not the spacing, with one coefficient per covariate. statsmodels implements it as `OrderedModel`.
 
@@ -126,7 +126,7 @@ Proportional odds says the $J-1$ cumulative splits share their slopes. That sugg
 
 `OrderedModel(..., offset=o)` shifts the latent location: $P(y \le j) = F(t_j - x^\top\beta - o)$. Uses include a known shift from a calibration study, or a fixed component estimated at an earlier stage. An ordinal outcome has no natural "exposure". The exception is a cloglog ordinal model of a grouped survival time, where $\log t$ plays the same role as in Part 1.
 
-`get_margeff` raises `NotImplementedError` with an offset, as the binary and multinomial models do. The effect depends on which offset value you evaluate it at, and the method won't choose for you. Compute it from differences of `predict(offset=...)` at the offset you mean.
+`get_margeff` raises `NotImplementedError` with an offset, as it does for a GLM. `MNLogit` doesn't accept an offset at all. The effect depends on which offset value you evaluate it at, and the method won't choose for you. Compute it from differences of `predict(offset=...)` at the offset you mean.
 
 ## Modelling concerns
 

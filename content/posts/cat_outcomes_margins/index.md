@@ -14,7 +14,7 @@ externalLink = ''
 series = ['Categorical Outcomes in statsmodels']
 +++
 
-[Part 1]({{< ref "cat_outcomes_glm" >}}) fit a logit for whether a student applies to graduate school and found a GPA coefficient of 0.548. That means a unit of GPA adds 0.548 to the log-odds of applying. It's a correct statement that almost nobody can use. An admissions office wants to know how much the *probability* of applying moves, and for which students.
+[Part 1]({{< ref "cat_outcomes_glm" >}}) fit a logit for whether a student is at least somewhat likely to apply to graduate school and found a GPA coefficient of 0.548. That means a unit of GPA adds 0.548 to the log-odds of applying. It's a correct statement that almost nobody can use. An admissions office wants to know how much the *probability* of applying moves, and for which students.
 
 The link function is what makes GLMs work, and it's also what makes their coefficients hard to read. On the probability scale, the effect of GPA depends on where a student starts. Marginal effects translate a fitted model back onto the scale of the outcome. This post defines them, derives their standard errors, and shows where `get_margeff` needs care. My earlier posts on [smmargins]({{< ref "smmargins" >}}) and [pymargins]({{< ref "pymargins_package" >}}) cover general-purpose tooling. Here the focus is what statsmodels does itself.
 
@@ -65,7 +65,7 @@ res.get_margeff(at="overall", dummy=True).summary_frame()
 | public | −0.0471 (0.0716) | −0.0496 (0.0756) | **−0.0466** (0.0700) |
 | gpa | 0.1288 (0.0628) | 0.1357 (0.0674) | 0.1288 (0.0628) |
 
-A point of GPA raises the probability of applying by 12.9 points on average. The MEM, 13.6, is the effect for a student with `pared = 0.16` and `public = 0.14`, the sample means, which no actual student has. For the indicators, report the `dummy=True` column: it's what happens when you flip the indicator, not the tangent at a fractional value.
+A point of GPA raises the probability of being at least somewhat likely to apply by 12.9 points on average. The MEM, 13.6, is the effect for a student with `pared = 0.16` and `public = 0.14`, the sample means, which no actual student has. For the indicators, report the `dummy=True` column: it's what happens when you flip the indicator, not the tangent at a fractional value.
 
 The effect is a function of where you evaluate it, not a single number:
 
@@ -140,6 +140,6 @@ Neither number is wrong, but a reader who sees "the effect of $x$ on $y$" will a
 ## Modelling concerns
 
 - **Interactions and transforms.** `get_margeff` differentiates with respect to each *column* of the design matrix. With `gpa + I(gpa**2)` or `gpa:pared`, the GPA effect needs the chain rule across columns, and the per-column derivatives `get_margeff` reports don't give the GPA effect. Use a formula-aware tool for those, or compute differences of `predict` yourself.
-- **AME or MEM?** AME is a population quantity and is invariant to how you code the other covariates. MEM depends on a profile that may not exist. Prefer AME, and MER at named, meaningful profiles.
+- **AME or MEM?** AME averages over the observed covariate distribution and doesn't require a hypothetical covariate profile. MEM depends on a profile that may not exist. Prefer AME, and MER at named, meaningful profiles.
 - **Effects aren't causal by default.** A marginal effect is a derivative of a fitted conditional mean. It inherits all the confounding in the regression.
 - **Delta-method validity.** The linearization is accurate when $h$ is close to linear over the sampling distribution of $\hat\beta$. With few events, or effects near the boundary (probabilities near 0 or 1), check against a bootstrap.

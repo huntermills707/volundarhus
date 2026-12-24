@@ -46,7 +46,7 @@ $$
 \frac{P(y_i = j)}{P(y_i = k)} = \exp\bigl\{x_i^\top(\beta_j - \beta_k)\bigr\},
 $$
 
-which doesn't depend on any other category. Adding or removing an alternative rescales all the others proportionally. When two categories are close substitutes, that's implausible. The textbook example is that adding a red bus to a car-vs-blue-bus choice shouldn't take riders from cars. statsmodels has no Hausman–McFadden test or nested logit, so if IIA is doubtful, fit the model on subsets of categories and compare the shared coefficients. If the categories have a natural order, an ordinal model is usually a better fit.
+which doesn't depend on any other category. Adding or removing an alternative rescales all the others proportionally. When two categories are close substitutes, that's implausible. The textbook example is that adding a red bus to a car-vs-blue-bus choice should draw riders mostly from the blue bus, not proportionally from both existing options. statsmodels has no Hausman–McFadden test or nested logit, so if IIA is doubtful, fit the model on subsets of categories and compare the shared coefficients. If the categories have a natural order, an ordinal model is usually a better fit.
 
 ## Marginal effects, and why signs mislead
 
@@ -102,6 +102,6 @@ Refitting with Republican as the reference changes every coefficient: selfLR bec
 ## Modelling concerns
 
 - **Parameter count.** $(J-1)K$ grows fast. Sparse categories give unstable coefficients and quasi-separation. Collapse categories with a substantive rationale, not to fix convergence.
-- **Ordered information thrown away.** Party ID is arguably ordinal (strong Democrat → strong Republican). A nominal model spends $J-1$ parameters per covariate to allow patterns that an ordinal model forbids. The hump in the Independent curve isn't one of them: ordinal models produce a hump for their middle category too. What an ordinal model rules out is a covariate that pushes people toward *both* extremes (polarization). Each covariate moves a single latent index, so its effects on the two end categories always have opposite signs.
+- **Ordered information thrown away.** Party ID is arguably ordinal (strong Democrat → strong Republican). A nominal model spends $J-1$ parameters per covariate to allow patterns that a proportional-odds model forbids. The hump in the Independent curve isn't one of them: ordinal models produce a hump for their middle category too. What an ordinal model rules out is a covariate that pushes people toward *both* extremes (polarization). Each covariate moves a single latent index, so its effects on the two end categories always have opposite signs.
 - **Interpretation by effects.** Report per-category AMEs or predicted probabilities at named profiles. Raw coefficients invite exactly the sign error above.
 - **Independence.** Like the GLMs before it, `MNLogit`'s standard errors assume independent observations.
