@@ -58,6 +58,17 @@ with $\hat e_i = y_i - \hat\mu_i$. The "meat" $M$ estimates the true variability
 
 In small samples the residuals $\hat e_i$ are too small, because each cluster helped fit $\hat\beta$. The **bias-reduced** covariance (Mancl and DeRouen, 2001; `cov_type="bias_reduced"`) inflates them by $(I - H_{ii})^{-1}$, where $H_{ii}$ is the cluster's leverage block.
 
+### Pooled GLM with clustered SEs is independence GEE
+
+An ordinary GLM fitted to all observations, ignoring the cluster labels when estimating its coefficients, is often called a *pooled GLM* in this setting. If its covariance is replaced with a cluster-robust sandwich, it becomes essentially the independence-working-correlation version of GEE: the estimating equation and point estimates are the same, and the cluster-robust standard errors agree asymptotically. Software can apply different small-sample scaling factors.
+
+```python
+pooled = smf.glm("y ~ x", df, family=sm.families.Binomial()).fit(
+    cov_type="cluster", cov_kwds={"groups": df["id"]})
+```
+
+The GLM row in the example below uses model-based standard errors, so it illustrates what goes wrong without this correction. A pooled GLM with clustered SEs belongs alongside the independence-GEE row. Exchangeable GEE goes further: its working correlation changes the estimating equation and can improve efficiency, particularly for within-subject covariates, while the sandwich still protects against a misspecified working structure.
+
 ### How many clusters?
 
 The sandwich is only reliable with enough clusters. To see how many is enough, I simulated a Poisson outcome with exposure, a log-normal subject effect, 4 visits per subject, and an `x` that is mostly subject-level. Under a log link, the population-averaged slope equals the subject-specific one (0.4), so coverage can be checked exactly. Each point is 400 replications:
