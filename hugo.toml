@@ -91,6 +91,6 @@ style = "nord"
   weight = 3
   url = "about/"
 [[menu.main]]
-  name = "Weather"
+  name = "Lofi-Weather"
   weight = 4
   url = "https://weather.volundarhus.com/"
