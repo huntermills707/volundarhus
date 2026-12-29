@@ -1,6 +1,6 @@
 +++
 author = 'Hunter Mills'
-categories = ['Homelab']
+categories = ['Homelab', 'Creative Coding']
 date = '2026-12-29'
 description = 'My backyard weather station now turns temperature, wind, rain, and other sensor readings into an endlessly evolving lofi radio station.'
 draft = false
