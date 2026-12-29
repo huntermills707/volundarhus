@@ -12,6 +12,7 @@ page bundle under `content/posts/` and prints every number the post quotes.
 | `p5_gee.py` | `cat_outcomes_gee` (coverage simulation: ~3 min) |
 | `p6_multicat_gee.py` | `cat_outcomes_multicat_gee` |
 | `p7_mgee_margins.py` | `cat_outcomes_multicat_gee_margins` |
+| `p8_python_marginaleffects.py` | `cat_outcomes_python_marginaleffects` |
 
 `_common.py` holds the plot style (the site's navy surface, a CVD-validated
 four-color palette), the data loaders, and the clustered-data simulator.
