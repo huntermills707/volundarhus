@@ -1,10 +1,14 @@
 // Volundarhus custom styles: frosted-glass panels floating over the
 // animated p5.js backdrop (assets/js/mysketch.js).
 
+// One soft, centered shadow for everything that floats, so the backdrop stays
+// the only real effect on the page.
+$soft-shadow: 0 0.2em 1em rgba(0, 0, 0, 0.25);
+
 @mixin frosted-panel {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px); // Safari
-  box-shadow: 1em 1.5em 2em rgba(0, 0, 0, 0.6);
+  box-shadow: $soft-shadow;
 }
 
 // Site background matches the p5.js backdrop (rgb(30, 45, 71) in mysketch.js).
@@ -34,6 +38,12 @@ canvas.backgroundsketch {
   z-index: -1;
 }
 
+// Calmer backdrop behind long-form reading. The page background is the same
+// navy as the canvas, so lowering opacity only dims the trails.
+body:has(.content article) canvas.backgroundsketch {
+  opacity: 0.5;
+}
+
 // Home page panels (layouts/_partials/home/*.html).
 .about-info {
   @include frosted-panel;
@@ -47,14 +57,14 @@ canvas.backgroundsketch {
 }
 
 .avatar img {
-  box-shadow: 1em 1.5em 2em rgba(0, 0, 0, 0.6);
+  box-shadow: $soft-shadow;
 }
 
 // Header and footer float over the backdrop.
 .navigation {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  box-shadow: 1em 1em 2em rgba(0, 0, 0, 0.6);
+  box-shadow: $soft-shadow;
   z-index: 2;
 
   @media only screen and (min-width: 768.1px) {
@@ -83,13 +93,24 @@ canvas.backgroundsketch {
     margin-bottom: 0.6rem;
 
     h1 {
-      margin: 2rem 1rem 0 1.6rem;
+      margin: 2rem 0 0;
     }
   }
 
   article {
     @include frosted-panel;
     padding: 1.6rem;
+
+    // The theme justifies and hyphenates; ragged right keeps word spacing even.
+    p {
+      hyphens: manual;
+      text-align: left;
+    }
+  }
+
+  // Outranks the rule above so captions stay centered.
+  article figcaption p {
+    text-align: center;
   }
 }
 
@@ -110,7 +131,7 @@ h3,
 h4,
 h5,
 h6 {
-  margin: 2rem 1rem 0 3.2rem;
+  margin: 2rem 0 0;
 }
 
 // Borderless, centered tables (dark scheme).
@@ -404,15 +425,11 @@ body.colorscheme-dark .content article .dice-grid {
     }
 
     header h1 {
-      margin: 1.2rem 0.4rem 0;
+      margin: 1.2rem 0 0;
     }
 
     h2 {
-      margin: 2.4rem 0.4rem 1.2rem;
-    }
-
-    p {
-      text-align: left;
+      margin: 2.4rem 0 1.2rem;
     }
 
     table {
@@ -670,7 +687,8 @@ body.colorscheme-dark .content article .dice-grid {
       margin-right: 1.6rem;
       opacity: 0.75;
       text-align: left;
-      width: 6rem;
+      white-space: nowrap;
+      width: 7.5rem;
     }
   }
 
