@@ -102,7 +102,8 @@ body:has(.content article) canvas.backgroundsketch {
     }
   }
 
-  .post header h1 {
+  .post header h1,
+  .sectioned-page header h1 {
     margin-top: 0.6rem;
   }
 
@@ -117,15 +118,17 @@ body:has(.content article) canvas.backgroundsketch {
     }
   }
 
-  // Posts: one panel per h2 section (layouts/posts/single.html).
-  .post article {
+  // Posts and resume: one panel per h2 section.
+  .post article,
+  .page.sectioned-page article {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
     padding: 0;
   }
 
-  .post .post-section {
+  .post .post-section,
+  .sectioned-page .page-section {
     @include frosted-panel;
     margin-bottom: 2.4rem;
     padding: 1.2rem 1.6rem;
@@ -134,13 +137,16 @@ body:has(.content article) canvas.backgroundsketch {
       margin-bottom: 0;
     }
 
-    > .post-content > h2:first-child {
+    > .post-content > h2:first-child,
+    > .page-content > h2:first-child {
       margin-top: 0;
     }
 
     // The panel padding is the bottom spacing.
     > .post-content > :last-child,
-    > .post-content > .highlight:last-child pre {
+    > .post-content > .highlight:last-child pre,
+    > .page-content > :last-child,
+    > .page-content > .highlight:last-child pre {
       margin-bottom: 0;
     }
 

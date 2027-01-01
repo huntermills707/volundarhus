@@ -1,0 +1,26 @@
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  <section class="container page sectioned-page">
+    <article>
+      <section class="page-section">
+        <header>
+          <h1 class="title">
+            <a class="title-link" href="{{ .Permalink | safeURL }}">
+              {{ .Title }}
+            </a>
+          </h1>
+        </header>
+
+        <div class="page-content">
+          {{/* One panel per h2. Assumes h2s are never nested in other elements. */}}
+          {{ $break := `</div></section><section class="page-section"><div class="page-content"><h2` }}
+          {{ replace .Content "<h2" $break | safeHTML }}
+        </div>
+      </section>
+    </article>
+  </section>
+
+  {{ partial "posts/math.html" . }}
+{{ end }}
