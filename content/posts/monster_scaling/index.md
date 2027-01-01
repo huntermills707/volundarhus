@@ -24,7 +24,7 @@ So the difficulty scaler follows a different rule:
 
 **Don't replace the monster with an average. Move it along the edition's average scaling curve.**
 
-{{< app_demo site="pycafe" url="https://py.cafe/app/huntermills707/dnd-monster-scaling" description="Scale monsters to a new difficulty on Py.Cafe" >}}
+{{< app_demo url="https://monsters.volundarhus.com/scaler/" description="Scale monsters to a new difficulty in your browser" >}}
 
 Choose 4e or 5e, enter the current level/CR and any stats you want to scale, then choose a new level/CR. The app shows each new value along with its change from the original, and its **Method** tab lists every fitted curve, sample size, and R².
 
@@ -204,4 +204,4 @@ The scaler is built around a simple belief: making a monster stronger shouldn't 
 
 Together with the parser/matcher and edition converter, this completes the small toolkit: find reliable counterparts, translate between systems, and rescale within a system. The goal isn't to automate monster design. It's to leave more time for the interesting parts of it.
 
-Try the [difficulty scaler](https://py.cafe/app/huntermills707/dnd-monster-scaling), or browse the [source on GitHub](https://github.com/huntermills707/DandDandD_4e-5e-MonsterConverter). Happy scaling!
+Try the [difficulty scaler](https://monsters.volundarhus.com/scaler/), or browse the [source on GitHub](https://github.com/huntermills707/DandDandD_4e-5e-MonsterConverter). Happy scaling!

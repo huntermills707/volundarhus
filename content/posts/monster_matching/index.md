@@ -39,7 +39,7 @@ flowchart TD
     L --> N
 {{< /mermaid >}}
 
-{{< app_demo site="pycafe" url="https://py.cafe/app/huntermills707/dnd-monster-stat-converter" description="Convert monsters between 4e and 5e on Py.Cafe" >}}
+{{< app_demo url="https://monsters.volundarhus.com/converter/" description="Convert monsters between 4e and 5e in your browser" >}}
 
 This post is about the dataset behind that app. The conversion equations come in the next post.
 
