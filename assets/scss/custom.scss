@@ -56,6 +56,28 @@ body:has(.content article) canvas.backgroundsketch {
   padding: 1em 1em 0.5em;
 }
 
+// The same links in a page header (layouts/_partials/social-links.html).
+// No pane of their own: they already sit inside the page's first one.
+.content article .social-links {
+  ul.social-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+    margin: 1.2rem 0 0.6rem;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover,
+    &:focus {
+      color: #42a5f5; // Theme's $link-color-dark, as on the home page.
+    }
+  }
+}
+
 .avatar img {
   box-shadow: $soft-shadow;
 }
@@ -82,6 +104,7 @@ body:has(.content article) canvas.backgroundsketch {
 .footer {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  margin-bottom: 0; // The theme leaves a gap below the pane.
 }
 
 // Content panels.
@@ -305,6 +328,12 @@ body.colorscheme-dark .content .post .post-meta .tags .tag {
       word-spacing: normal;
     }
   }
+}
+
+// Mermaid appends this hidden tooltip after the footer, which makes the page
+// taller and leaves a gap. Mermaid's inline position wins when it is shown.
+.mermaidTooltip {
+  top: 0;
 }
 
 // Compact call-to-action card for an interactive project demo.

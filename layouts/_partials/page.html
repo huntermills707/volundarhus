@@ -1,0 +1,14 @@
+<section class="container page">
+  <article>
+    <header>
+      <h1 class="title">
+        <a class="title-link" href="{{ .Permalink | safeURL }}">
+          {{ .Title }}
+        </a>
+      </h1>
+      {{ partial "social-links.html" . }}
+    </header>
+
+    {{ .Content }}
+  </article>
+</section>

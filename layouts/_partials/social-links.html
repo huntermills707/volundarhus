@@ -1,0 +1,6 @@
+{{/* Site social links ([[params.social]]), on pages with `showSocial: true`. */}}
+{{- if .Params.showSocial }}
+<div class="social-links">
+  {{ partialCached "home/social.html" . }}
+</div>
+{{- end }}
