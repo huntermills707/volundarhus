@@ -30,10 +30,11 @@ canvas.backgroundsketch {
   left: 0;
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 100vw;
-  max-height: 100vh;
+  // The large viewport, so a collapsing mobile toolbar doesn't resize it.
+  // !important: p5 writes its own inline width and height.
+  width: 100vw !important;
+  height: 100vh !important; // Browsers without lvh.
+  height: 100lvh !important;
   overflow: hidden;
   z-index: -1;
 }

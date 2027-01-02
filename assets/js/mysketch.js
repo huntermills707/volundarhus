@@ -365,6 +365,8 @@ function saveState() {
   const now = millis();
   const state = {
     savedAt: Date.now(),
+    width,
+    height,
     image: canvas ? canvas.toDataURL() : null,
     points: points.map(p => ({
       x: p.x,
@@ -395,6 +397,9 @@ function restoreState() {
   // tails resume exactly as shown in the restored snapshot.
   const now = millis();
   const elapsed = Date.now() - pendingState.savedAt;
+  // The window may have changed size since the state was saved.
+  const kx = width / (pendingState.width || width);
+  const ky = height / (pendingState.height || height);
   points = pendingState.points
     .filter(s => s.age + elapsed < CONFIG.pointLife)
     .map(s => {
@@ -403,7 +408,7 @@ function restoreState() {
       if (s.trail) {
         const kept = s.trail
           .filter(e => e[3] < CONFIG.trailLife)
-          .map(e => ({ sx: e[0], sy: e[1], sz: e[2], t: now - e[3] }));
+          .map(e => ({ sx: e[0] * kx, sy: e[1] * ky, sz: e[2], t: now - e[3] }));
         // Keep the constructor's fresh head entry last.
         p.trail = kept.concat(p.trail);
       }
@@ -636,6 +641,7 @@ class Point {
 function setup() {
   const myCanvas = createCanvas(windowWidth, windowHeight);
   myCanvas.class('backgroundsketch');
+  fitCanvas();
   // Use a dark background that slowly fades (same colour as original)
   background(30, 45, 71);
   // Pick up where the previous page left off, if possible.
@@ -674,7 +680,36 @@ function draw() {
 // Window resize handling (p5 hook)
 // ----------------------------------------------------------
 function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
+  fitCanvas();
+}
+
+// Match the drawing size to the size the stylesheet gives the canvas. That is
+// the large viewport, so a mobile toolbar sliding in or out changes nothing.
+function fitCanvas() {
+  const canvas = document.querySelector('canvas.backgroundsketch');
+  const w = canvas.clientWidth || windowWidth;
+  const h = canvas.clientHeight || windowHeight;
+  if (w === width && h === height) return;
+
+  const oldW = width;
+  const oldH = height;
+  const previous = get(); // resizing clears the canvas
+  resizeCanvas(w, h, true);
+  background(30, 45, 71);
+  image(previous, 0, 0, w, h);
+  scaleTrails(points, w / oldW, h / oldH);
+}
+
+// project() is proportional to the canvas size, so scaling stored trail points
+// puts them exactly where they would have been drawn at the new size. Without
+// this, each trail jumps from its old position to its new one.
+function scaleTrails(pts, kx, ky) {
+  for (const p of pts) {
+    for (const e of p.trail) {
+      e.sx *= kx;
+      e.sy *= ky;
+    }
+  }
 }
 
 // ----------------------------------------------------------

@@ -85,6 +85,9 @@ Goal: drop a normal p5 sketch into `assets/sketches/`, set
 - [ ] Add a small runner that owns what every sketch needs: tagging and placing
       the canvas (today the sketch must add the `backgroundsketch` class itself),
       filling the window, and resizing.
+- [ ] Keep the resize fixes from `mysketch.js` in the runner: size the canvas to
+      the large viewport so mobile toolbars don't resize it, keep the last frame
+      on a real resize, and tell sketches the old and new size so they can rescale.
 - [ ] Support ordinary global-mode sketches (`setup` / `draw`) unmodified where
       possible, including fixed-size `createCanvas(400, 400)` and WEBGL.
 - [ ] Expose the current theme colors and a theme-change event to sketches.
