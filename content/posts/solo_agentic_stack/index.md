@@ -169,7 +169,7 @@ I'll revisit the tools as models improve, as Thoughtworks recommends for spec to
 - Addy Osmani, [Agentic Code Review](https://addyosmani.com/blog/agentic-code-review/) (June 2026): review tiers, heterogeneous reviewers, and evidence before review
 - The New Stack, [85% say code review is the new bottleneck](https://thenewstack.io/?p=22829738) (July 2026): GitLab survey figure
 - Thoughtworks Technology Radar, [OpenSpec](https://www.thoughtworks.com/radar/tools/openspec) (Trial, November 2026)
-- [OpenSpec on GitHub](https://github.com/Fission-AI/OpenSpec) and its [workflow docs](https://openspec.dev/docs/the-workflow)
+- [OpenSpec on GitHub](https://github.com/Fission-AI/OpenSpec) and its [workflow docs](https://github.com/Fission-AI/OpenSpec/blob/main/docs/workflows.md)
 - [CodeRabbit CLI docs](https://docs.coderabbit.ai/cli) and [plans](https://docs.coderabbit.ai/management/plans)
 - [Kimi Code models and tiers](https://kimi.com/code/docs/en/)
 - Z.ai, [GLM Coding Plan FAQ](https://docs.z.ai/devpack/faq): supported-tools restriction

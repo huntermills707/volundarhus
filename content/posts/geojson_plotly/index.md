@@ -55,7 +55,7 @@ Shapefiles are updated regularly.
 **Where to get them**
 
 * **TIGER/Line Shapefiles portal** – [here](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html)
-* **Data.gov** – for example, the 2024 county shapefile for congressional district 119: [here](https://catalog.data.gov/dataset/2024-cartographic-boundary-file-shp-119th-congressional-district-within-current-county-and-equi/resource/e5b5cf55-7c9b-4a85-82fd-751da9fce77d). We will be using this file.
+* **Census Bureau direct download** – for example, the 2024 county shapefile split by 119th congressional district: [here](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_within_cd119_500k.zip). We will be using this file.
 
 After downloading, unzip the archive (`cb_2024_us_county_within_cd119_500k.zip`). The resulting files can be read directly by GIS software (QGIS, ArcGIS) or by Python libraries such as **GeoPandas** and Fiona.
 

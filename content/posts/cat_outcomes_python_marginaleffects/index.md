@@ -16,7 +16,7 @@ series = ['Categorical Outcomes in statsmodels']
 
 The first seven posts used statsmodels itself. Its `get_margeff` works well for a straightforward average marginal effect, but nearby questions soon require design-matrix code: the GPA effect in a model with `gpa:pared`, the difference between GPA 2 and 4, or an effect averaged within a subgroup.
 
-The Python [**marginaleffects**](https://marginaleffects.com/bonus/python.html) package provides a shared interface for those questions. It shares its design and vocabulary with the R package of the same name, works with statsmodels formula fits, and returns tidy Polars data frames. This post uses version 0.6.2:
+The Python [**marginaleffects**](https://marginaleffects.com/chapters/python.html) package provides a shared interface for those questions. It shares its design and vocabulary with the R package of the same name, works with statsmodels formula fits, and returns tidy Polars data frames. This post uses version 0.6.2:
 
 ```bash
 pip install marginaleffects

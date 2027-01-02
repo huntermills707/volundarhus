@@ -11,10 +11,10 @@ tags = ["patient-safety", "workflow"]
 categories = ["Publications"]
 externalLink = ""
 images = ["fig.jpeg"]
-paper = "https://journals.lww.com/anesthesiologyopen/fulltext/2026/01000/time_and_motion_analysis_of_controlled_substance.8.aspx"
+paper = "https://doi.org/10.1097/ao9.0000000000000006"
 +++
 
-{{< app_demo site="paper" url="https://journals.lww.com/anesthesiologyopen/fulltext/2026/01000/time_and_motion_analysis_of_controlled_substance.8.aspx" description="Published in Anesthesiology Open" >}}
+{{< app_demo site="paper" url="https://doi.org/10.1097/ao9.0000000000000006" description="Published in Anesthesiology Open" >}}
 
 Controlled substance diversion in healthcare is a persistent, underreported problem. Estimates put diversion at 1% to 8% of controlled substances, and the true figure is likely higher because so much of it never gets reported. The consequences are serious: patient infections, compromised care, and heavy institutional penalties.
 

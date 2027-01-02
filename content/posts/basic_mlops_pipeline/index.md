@@ -10,11 +10,11 @@ tags = ["mlops", "kubernetes", "machine-learning", "nlp", "python"]
 categories = ["Data Science"]
 externalLink = ""
 +++
-[GitHub Repo](https://github.com/huntermills707/haterade)
+[GitHub Repo](https://github.com/huntermills707/progressive_model_delivery)
 
 ## Why I built this
 
-Most MLOps tutorials stop at "model in a notebook, Dockerfile around it." The hard part is everything after: how a trained artifact moves from a training run into a production-grade serving topology, how a new model version earns its way into production, and what it costs to serve. I wanted that whole path to be concrete and reproducible on hardware I own, so I built it: a text-toxicity classifier that goes train → register → export → serve → canary → promote (or roll back), with a feedback loop that routes user corrections back into training data.
+Most MLOps tutorials stop at "model in a notebook, Dockerfile around it." The hard part is everything after: how a trained artifact moves from a training run into a production-grade serving topology, and how a new model version earns its way into production. I wanted that whole path to be concrete and reproducible on hardware I own, so I built it: a text-toxicity classifier that goes train → register → export → serve → canary → promote (or roll back), with a feedback loop that routes user corrections back into training data.
 
 Two design rules shaped everything:
 
@@ -30,9 +30,9 @@ The demo runs in two acts. Both clusters are k3s, both install the same platform
 | Cluster | `mlops-cpu` (k3s) | `mlops-gpu` (k3s on bare metal) |
 | Runtime | Triton + ONNX backend | Triton + TensorRT (fp16 plan, sm_75) |
 | Autoscaler signal | Triton queue depth | Triton queue depth + DCGM GPU util |
-| Headline demo | Autoscaling, canary | GPU cost optimization, autoscaling, canary |
+| Headline demo | Autoscaling, canary | GPU-aware autoscaling, canary |
 
-The point of running identical manifests on very different hardware is that CPU-vs-GPU serving cost and autoscaling behavior can be compared honestly, without "well, the configs also differ" caveats.
+The point of running identical manifests on very different hardware is that it sets up a fair comparison of CPU and GPU serving, without "well, the configs also differ" caveats. I haven't published cost or latency benchmarks yet.
 
 ## The stack
 
@@ -96,10 +96,38 @@ MLFLOW_REGISTER_MODEL=true MLFLOW_PROMOTE_MODEL=true \
 kubectl argo rollouts get rollout toxicity-gpu --watch
 ```
 
-Traffic shifts 5% → 25% → 50% → 100%, and at each step an Argo `AnalysisRun` checks canary Triton metrics (filtered to `version="2"`) against Prometheus gates. Fail a gate and the rollout aborts back to stable; `./serving/gpu/rollback.sh` is the manual escape hatch. On the 2-GPU node, `setCanaryScale: 1` plus a wrapper that pauses KEDA at 1 replica keeps stable + canary from fighting over the second GPU.
+Traffic shifts 5% → 25% → 50% → 100%, and at each step an Argo `AnalysisRun` checks canary Triton metrics (filtered to `version="2"`) against Prometheus gates. Fail a gate and the rollout aborts back to stable; `./serving/gpu/canary/rollback.sh` is the manual escape hatch. On the 2-GPU node, `setCanaryScale: 1` plus a wrapper that pauses KEDA at 1 replica keeps stable + canary from fighting over the second GPU.
 
 **Close the feedback loop.** A small FastAPI UI (`frontend/`) accepts raw text, does the tokenization Triton doesn't, returns per-label scores, and logs every input with a UUID. Users who disagree with a prediction submit their own labels; `export_feedback.py` joins prediction and feedback logs into Jigsaw-schema CSVs, and training appends them to the Jigsaw split when `FEEDBACK_CSV_DIR` is set. The promotion gate and canary pipeline are unchanged. Corrections flow through exactly the same gauntlet as any new training run.
 
+## What broke along the way
+
+Three failures took real debugging. In each one, the component that looked broken wasn't where the problem was, or everything looked healthy while requests failed.
+
+### NordVPN vs. k3s DNS
+
+This one was two separate bugs with nearly the same symptom: pods couldn't resolve anything.
+
+The first was **stale resolvers**. When NordVPN connects, it overwrites `/run/systemd/resolve/resolv.conf` with its own DNS servers, which are only reachable through the tunnel. k3s picks up its upstream resolvers from that file, but pod traffic isn't routed through the tunnel, so CoreDNS queries time out. Disconnecting the VPN doesn't help, because CoreDNS read the file at startup and keeps using the old servers until its pod restarts.
+
+The second was **the firewall**. NordVPN's rules dropped forwarded pod-to-pod traffic even while the VPN was *disconnected*, because Meshnet keeps the ruleset loaded. The clue was the Istio ingress stuck unready on `lookup istiod.istio-system.svc: i/o timeout`, while pods could still reach the host and the internet. Allowlisting the cluster subnets didn't help, since that only covers traffic to and from the host itself.
+
+`infra/scripts/harden-against-vpn-dns.sh` fixes both: it gives k3s its own static `resolv.conf` and turns off the NordVPN firewall. The kill switch is a separate setting and stays as it was.
+
+### An MLflow image without boto3
+
+MLflow was configured to proxy artifacts to MinIO, but every artifact upload returned a 500. The pod logs had the answer: `ModuleNotFoundError: No module named 'boto3'`. The upstream `v2.20.3` image doesn't include the S3 client that its own artifact proxy needs for an S3 backend.
+
+The workaround is to run `pip install boto3` in the container command before starting the server. It adds about three seconds to a cold start and makes startup depend on PyPI. Baking a custom image is the proper fix, once I have a private registry to put it in.
+
+### The KServe ingress that 404s
+
+This is the dead end I mentioned earlier. The InferenceService reported `Ready=True`, the model showed as loaded, and every request through the gateway returned a 404.
+
+In RawDeployment mode, my KServe v0.19 install created a standard Kubernetes `Ingress`. The Istio ingress proxy was only serving routes attached to Istio's own `Gateway` resources, so it never picked that route up. Both halves were working, just not with each other.
+
+I replaced the InferenceServices with Argo Rollouts and wrote the `VirtualService` myself. Canaries pushed in the same direction anyway: Argo Rollouts needs to own the stable and canary Services so it can shift traffic between them. The tradeoff is that KServe no longer manages the predictors, so the manifests have to spell out what it would have handled.
+
 ## Takeaways
 
-The model was never the point. What I wanted was a place where the unglamorous questions have runnable answers: how does an artifact get from `mlflow.register` to serving traffic, what does a new version have to prove before it takes over, what does an inference actually cost on CPU vs. GPU, and how do real user corrections get back into training. Having it all on homelab hardware means every claim in the README is something I ran, broke, and fixed, and the next model I care about can inherit the whole path by swapping one training script.
+The model was never the point. What I wanted was a place where the unglamorous questions have runnable answers: how does an artifact get from `mlflow.register` to serving traffic, what does a new version have to prove before it takes over, and how do real user corrections get back into training. Having it all on homelab hardware means every claim in the README is something I ran, broke, and fixed, and the next model I care about can inherit the whole path by swapping one training script.
